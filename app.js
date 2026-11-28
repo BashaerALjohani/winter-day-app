@@ -248,7 +248,11 @@
   function initialLang() {
     const param = new URLSearchParams(location.search).get('lang');
     if (param === 'en' || param === 'ar') return param;
-    try { const saved = localStorage.getItem(LANG_KEY); if (saved === 'en' || saved === 'ar') return saved; } catch (e) { }
+    try {
+      let saved = localStorage.getItem(LANG_KEY);
+      try { saved = JSON.parse(saved); } catch (e) { } // setLanguage saves it as JSON
+      if (saved === 'en' || saved === 'ar') return saved;
+    } catch (e) { }
     return 'ar';
   }
   function load(key, fallback) {
@@ -564,7 +568,7 @@
       const info = seatInfo(s);
       const seat = state.seats ? (info.left ? t.seatsOf(info.left, info.cap) : (info.rleft ? t.reserveLeft(info.rleft) : t.seatFull)) : '';
       return `<li class="cart-row${p ? ' has-problem' : ''}">
-        <span class="art-tile sm">${artHTML(s.art, '')}</span>
+        <span class="art-tile sm">${artHTML(s.art, '', s.photo)}</span>
         <div><b><button type="button" class="open" data-open="${s.id}">${esc(L(s.title))}</button></b>
           <small>${icon('i-clock')}${timeRange(s)} · ${icon('i-pin')}${esc(L(s.location))}</small>
           ${seat ? `<small class="cart-seat">${esc(seat)}</small>` : ''}${p ? `<small class="cart-warn">${esc(p)}</small>` : ''}</div>
