@@ -139,20 +139,20 @@ const PLACES = [
 ];
 
 const BOOTH_CATEGORIES = {
-  drinks: { color: '#E8B07A', label: { ar: 'المشروبات', en: 'Drinks' }, art: 'latte' },
-  food: { color: '#F2D27A', label: { ar: 'الأكل والحلا', en: 'Food & sweets' }, art: 'cookies' },
-  other: { color: '#B7C0FF', label: { ar: 'منتجات أخرى', en: 'Other' }, art: 'flower' },
+  drinks: { color: '#E8B07A', label: { ar: 'المشروبات', en: 'Drinks' }, art: 'latte', photo: 'media/photos/cat-drinks.jpg' },
+  food: { color: '#F2D27A', label: { ar: 'الأكل والحلا', en: 'Food & sweets' }, art: 'cookies', photo: 'media/photos/cheesecake.jpg' },
+  other: { color: '#B7C0FF', label: { ar: 'منتجات أخرى', en: 'Other' }, art: 'flower', photo: 'media/photos/cat-other.jpg' },
 };
 
 // price: null = price not given by the vendor (shown as "price at the booth").
-const P = (id, ar, en, price, art) => ({ id, name: { ar, en }, price, art });
+const P = (id, ar, en, price, art, photo) => ({ id, name: { ar, en }, price, art, photo });
 const VENDORS = [
   { id: 'noa-matcha', category: 'drinks', art: 'latte', photo: 'media/photos/noa-matcha.jpg', menus: ['media/menus/noa-matcha.jpg'],
     spots: [[900, 592]], place: 'cafeR',
     name: { ar: 'نوا ماتشا', en: 'Noa Matcha' }, tagline: { ar: 'ماتشا بنكهات وقهوة V60', en: 'Flavoured matcha & V60 coffee' },
     description: { ar: 'بوث ماتشا خارج مبنى الإدارة (يمين).', en: 'A matcha booth outside the Admin Building (right side).' },
     location: { ar: 'بوثات الكوفيهات – يمين مبنى الإدارة', en: 'Café booths – right of the Admin Building' },
-    products: [P('classic', 'ماتشا كلاسيك', 'Classic matcha', 20, 'latte'), P('vanilla', 'ماتشا فانيلا', 'Vanilla matcha', 20, 'latte'),
+    products: [P('classic', 'ماتشا كلاسيك', 'Classic matcha', 20, 'latte', 'media/photos/noa-matcha.jpg'), P('vanilla', 'ماتشا فانيلا', 'Vanilla matcha', 20, 'latte'),
       P('strawberry', 'ماتشا فراولة', 'Strawberry matcha', 20, 'latte'), P('rose', 'ماتشا ورد محمدي', 'Madinah rose matcha', 20, 'latte'),
       P('v60', 'V60', 'V60 coffee', 15, 'latte'), P('brownie', 'براوني', 'Brownie', 5, 'cake')] },
   { id: 'effective', category: 'drinks', art: 'latte', photo: 'media/photos/effective.jpg', menus: ['media/menus/effective.jpg'],
@@ -160,7 +160,7 @@ const VENDORS = [
     name: { ar: 'إفكتف كوفي', en: 'Effective Coffee' }, tagline: { ar: 'قهوة ومشروبات وحلويات', en: 'Coffee, drinks & sweets' },
     description: { ar: 'عربة قهوة جنب مبنى B.', en: 'A coffee cart next to Building B.' },
     location: { ar: 'جنب مبنى B (يمين)', en: 'Next to Building B (right)' },
-    products: [P('coffee', 'قهوة اليوم', 'Coffee of the day', 10, 'latte'), P('karak', 'كرك', 'Karak', 14, 'cocoa'),
+    products: [P('coffee', 'قهوة اليوم', 'Coffee of the day', 10, 'latte'), P('karak', 'كرك', 'Karak', 14, 'cocoa', 'media/photos/karak.jpg'),
       P('icetea', 'آيس تي توت', 'Berry iced tea', 14, 'latte'), P('matcha', 'ماتشا فانيلا', 'Vanilla matcha', 23, 'latte'),
       P('hotchoc', 'هوت شوكلت', 'Hot chocolate', 18, 'cocoa'), P('cookies', 'كوكيز', 'Cookies', 9, 'cookies'),
       P('brownies', 'براونيز', 'Brownies', 12, 'cake'), P('cheesecake', 'تشيز كيك', 'Cheesecake', 19, 'cake')] },
@@ -182,7 +182,7 @@ const VENDORS = [
     name: { ar: 'سيني', en: 'CYGNE' }, tagline: { ar: 'سلاش بنكهات', en: 'Flavoured slush' },
     description: { ar: 'سلاش بنكهات مثل كاندي وتفاح ونعناع.', en: 'Slush in flavours like Candy and Apple & Mint.' },
     location: { ar: 'مبنى الإدارة – عند المطبخ قرب المسرح', en: 'Admin Building – by the kitchen near the theatre' },
-    products: [P('slush', 'سلاش', 'Slush', 5, 'slush'), P('slush-sticker', 'سلاش مع ستيكر', 'Slush with a sticker', 7, 'slush')] },
+    products: [P('slush', 'سلاش', 'Slush', 5, 'slush', 'media/menus/cygne-candy.jpg'), P('slush-sticker', 'سلاش مع ستيكر', 'Slush with a sticker', 7, 'slush', 'media/menus/cygne-apple-mint.jpg')] },
   { id: 'popcorn', photo: 'media/photos/popcorn.jpg', category: 'food', art: 'popcorn', spots: [[150, 668]], place: 'kitchen',
     name: { ar: 'إليفيت بوب كورن', en: 'ELEVATE Popcorn' }, tagline: { ar: 'فشار', en: 'Popcorn' },
     description: { ar: 'فشار قرب المسرح، مناسب لعرض الفيلم.', en: 'Popcorn near the theatre, perfect for the movie.' },
@@ -193,7 +193,7 @@ const VENDORS = [
     description: { ar: 'حلويات في الممر: كوكيز، بايتس، تشيز كيك، حلا الحليب المحموس وكيك بوبس.', en: 'Sweets in the corridor: cookies, bites, cheesecake, milk cake and cake pops.' },
     location: { ar: 'الممر الرئيسي', en: 'Main corridor' },
     products: [P('cookies', 'كوكيز', 'Cookies', null, 'cookies'), P('bites', 'بايتس', 'Bites', null, 'cookies'),
-      P('cheesecake', 'تشيز كيك', 'Cheesecake', null, 'cake'), P('milkcake', 'حلا الحليب المحموس', 'Milk cake', null, 'cake'),
+      P('cheesecake', 'تشيز كيك', 'Cheesecake', null, 'cake', 'media/photos/cheesecake.jpg'), P('milkcake', 'حلا الحليب المحموس', 'Milk cake', null, 'cake'),
       P('tiramisu', 'تيراميسو', 'Tiramisu', null, 'cake'), P('cakepops', 'كيك بوبس', 'Cake pops', null, 'cake')] },
   { id: 'home', category: 'food', art: 'sushi', photo: 'media/photos/home.jpg', multi: 10,
     menus: ['media/menus/home-sushiana.jpg', 'media/menus/home-meow-sushi.jpg', 'media/menus/home-fakhara.jpg', 'media/menus/home-fateen.jpg'],
@@ -201,7 +201,7 @@ const VENDORS = [
     name: { ar: 'الأسر المنتجة (10 بوثات)', en: 'Home businesses (10 booths)' }, tagline: { ar: 'سوشي وبطاطس بالفخارة وأكلات بيتية', en: 'Sushi, clay-pot potatoes & home food' },
     description: { ar: 'عشر أسر منتجة في الصالتين يمين ويسار الفناء الأوسط (5 في كل صالة).', en: 'Ten home businesses in the two halls on both sides of the central courtyard (5 in each hall).' },
     location: { ar: 'الصالتين يمين ويسار الفناء الأوسط', en: 'Both halls beside the central courtyard' },
-    products: [P('sushiana-dynamite', 'سوشيانا: دايناميت رول', 'Sushiana: dynamite roll', 20, 'sushi'),
+    products: [P('sushiana-dynamite', 'سوشيانا: دايناميت رول', 'Sushiana: dynamite roll', 20, 'sushi', 'media/photos/home.jpg'),
       P('sushiana-crunchy', 'سوشيانا: كرنشي تشيز', 'Sushiana: crunchy cheese', 15, 'sushi'),
       P('meow-cups', 'مياو سوشي: سوشي كبس', 'Meow Sushi: sushi cups', 20, 'sushi'),
       P('meow-onigiri', 'مياو سوشي: أونيقيري', 'Meow Sushi: onigiri', 9, 'sushi'),
@@ -225,7 +225,7 @@ const VENDORS = [
     products: [P('jouri', 'ورد جوري (الحبة)', 'Damask rose (each)', 5, 'flower'), P('babyrose', 'بيبي روز (الغصن)', 'Baby rose (stem)', 10, 'flower'),
       P('lilies', 'ليليز (الغصن)', 'Lilies (stem)', 20, 'flower'), P('sunflower', 'صن فلور (الحبة)', 'Sunflower (each)', 10, 'flower'),
       P('pot-small', 'أصيص صغير', 'Small potted plant', 20, 'plant'), P('pot-large', 'أصيص كبير', 'Large potted plant', 35, 'plant'),
-      P('box', 'بوكس زراعة', 'Planting box', 45, 'plant')] },
+      P('box', 'بوكس زراعة', 'Planting box', 45, 'plant', 'media/photos/rozenda.jpg')] },
   { id: 'blankets', photo: 'media/photos/blankets.jpg', category: 'other', art: 'scarf', tbc: true, spots: [[724, 385]], place: 'central',
     name: { ar: 'بطانيات', en: 'Blankets' }, tagline: { ar: 'بانتظار التأكيد', en: 'To be confirmed' },
     description: { ar: 'بوث بطانيات في الفناء الأوسط، ما تأكد للحين.', en: 'A blankets booth in the central courtyard, not confirmed yet.' },

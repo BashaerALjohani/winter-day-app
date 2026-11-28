@@ -39,3 +39,7 @@ Workshop, activity and booth photos in `media/photos/` are from [Unsplash](https
 | `media/photos/flowrvel.jpg` | [@insungpandora](https://unsplash.com/@insungpandora) |
 | `media/photos/rozenda.jpg` | [@ceydaciftci](https://unsplash.com/@ceydaciftci) |
 | `media/photos/blankets.jpg` | [@jordanbigs](https://unsplash.com/@jordanbigs) |
+| `media/photos/karak.jpg` | [@harsh_clicks__](https://unsplash.com/@harsh_clicks__) |
+| `media/photos/cheesecake.jpg` | [@an78725](https://unsplash.com/@an78725) |
+| `media/photos/cat-drinks.jpg` | [@tabithaturnervisuals](https://unsplash.com/@tabithaturnervisuals) |
+| `media/photos/cat-other.jpg` | [@kellysikkema](https://unsplash.com/@kellysikkema) |

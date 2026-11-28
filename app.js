@@ -1067,7 +1067,7 @@
     const t = T(), c = BOOTH_CATEGORIES[cat];
     const vs = VENDORS.filter((v) => v.category === cat);
     return `<a class="bp-intro" href="#/booths" data-goto-bcat="${cat}">
-        <span class="art-tile">${artHTML(c.art, '')}</span>
+        <span class="art-tile">${artHTML(c.art, '', c.photo)}</span>
         <span class="bp-over"><small>${t.vendorsIn(vs.length)}</small><strong>${esc(L(c.label))}</strong>
           <span class="bp-all">${t.allInCat(L(c.label))}${icon('i-arrow')}</span></span>
       </a>
