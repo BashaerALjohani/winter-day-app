@@ -100,7 +100,7 @@
       navMap: 'الخريطة', navBookings: 'حجوزاتي', regBadge: 'بالتسجيل', regChip: 'تحتاج تسجيل', regNeeded: 'تحتاج تسجيل من التطبيق', noReg: 'بدون تسجيل',
       seatsReserve: (c, m) => `${c} مقعد مؤكد، وبعدها احتياط لين ${m}`,
       tbcNote: 'هذي الورشة ما تأكدت من العميل للحين، فالحجز فيها مقفل.',
-      showOnMap: 'وريني المكان في الخريطة', addCart: 'أضيفي للسلة', inCart: 'في السلة ✓', removeCart: 'شيليها من السلة', goCart: 'روحي لحجوزاتي',
+      showOnMap: 'المكان في الخريطة', addCart: 'أضيفي للسلة', inCart: 'في السلة ✓', removeCart: 'شيليها من السلة', goCart: 'روحي لحجوزاتي',
       cartToast: 'انضافت للسلة ✓', cartHint: 'تقدرين تضيفين أكثر من حجز وتأكدينها مرة وحدة من «حجوزاتي».',
       reserveNoteBefore: 'المقاعد المؤكدة خلصت، والتسجيل الحين يروح لقائمة الاحتياط.',
       cartClash: (x) => `تتعارض مع «${x}» في نفس الوقت`, cartSame: 'عندك نفس الورشة في الفترة الثانية.',
@@ -119,7 +119,7 @@
       ticketTitle: 'التذكرة', ticketCheckIn: 'سجّلي دخولها', ticketUnknown: 'التذكرة غير موجودة.',
       quickTitle: 'وصول سريع', planHint: 'زر الحفظ يحط الورشة والمشروب والبوث في «المفضلة» على جوالك. وللحجز أضيفي الورشة للسلة.', bookPlanWs: 'أضيفي الورشة للسلة',
       mapPlanLink: 'شوفي المخطط الأصلي', mapPageLead: 'مرسومة من مخطط الكلية. اضغطي على أي مكان أو رقم.', outsideNote: 'مكان تقريبي خارج المباني.',
-      mapNothing: 'ما فيه فقرات أو بوثات هنا.', noMenu: 'المنيو والأسعار عند البوث.', menuOnline: 'المنيو في موقعهم', menusTitle: 'المنيو',
+      mapNothing: 'ما فيه فقرات أو بوثات هنا.', mapZoom: 'تكبير الخريطة', zoomIn: 'تكبير', zoomOut: 'تصغير', noMenu: 'المنيو والأسعار عند البوث.', menuOnline: 'المنيو في موقعهم', menusTitle: 'المنيو',
       am: 'ص', pm: 'م', locale: 'ar-u-ca-gregory-nu-latn',
     },
     en: {
@@ -225,7 +225,7 @@
       ticketTitle: 'Ticket', ticketCheckIn: 'Check in', ticketUnknown: 'Ticket not found.',
       quickTitle: 'Quick access', planHint: 'Saving puts your workshop, drink and booth in “Favourites” on this phone. To book, add the workshop to your cart.', bookPlanWs: 'Add the workshop to my cart',
       mapPlanLink: 'See the original plan', mapPageLead: 'Drawn from the college floor plan. Tap any place or number.', outsideNote: 'Approximate place outside the buildings.',
-      mapNothing: 'No sessions or booths here.', noMenu: 'Menu and prices at the booth.', menuOnline: 'Menu on their website', menusTitle: 'Menu',
+      mapNothing: 'No sessions or booths here.', mapZoom: 'Map zoom', zoomIn: 'Zoom in', zoomOut: 'Zoom out', noMenu: 'Menu and prices at the booth.', menuOnline: 'Menu on their website', menusTitle: 'Menu',
       am: 'AM', pm: 'PM', locale: 'en-GB',
     },
   };
@@ -237,7 +237,7 @@
     lang: initialLang(), route: { name: 'home' },
     progCat: 'all', progQ: '', progView: 'timeline', boothCat: 'all', boothQ: '', favTab: 'all',
     favs: loadFavs(), plan: load(PLAN_KEY, null), cardName: load(NAME_KEY, ''),
-    homeBoothCat: 'drinks', mapSel: null, checks: load(CHECK_KEY, []),
+    homeBoothCat: 'drinks', mapSel: null, mapZoom: matchMedia('(max-width: 640px)').matches ? 2 : 0, checks: load(CHECK_KEY, []),
     seats: null, seatsErr: false, bookMsg: null, cart: load('winterday-cart', []), cartMsg: '', orgMsg: '',
   };
   let progSig = '', progWalkerUpdate = null;
@@ -800,6 +800,8 @@
       startWalker($('#day-track', view));
     }
     if (r.name === 'programme') { progSig = ''; renderProgList(); setupProgWalker(); }
+    const ms = $('#map-scroll', view);
+    if (ms) ms.scrollLeft = (ms.scrollWidth - ms.clientWidth) / 2;
     if ((r.name === 'home' || r.name === 'map') && state.mapSel) selectMap(state.mapSel[0], state.mapSel[1], false);
     watchHero();
     if (r.name === 'booths') renderBoothList();
@@ -1037,6 +1039,23 @@
   }
 
   // ---- CR1 + CR3: map drawn from the real college floor plan, with markers linked to the programme ----
+  const MAP_ZOOMS = [1, 1.4, 1.8, 2.4];
+  function setMapZoom(step) {
+    state.mapZoom = Math.max(0, Math.min(MAP_ZOOMS.length - 1, state.mapZoom + step));
+    const box = $('#map-scroll'), canvas = $('.map-canvas');
+    if (!box || !canvas) return;
+    const cx = (box.scrollLeft + box.clientWidth / 2) / box.scrollWidth, cy = (box.scrollTop + box.clientHeight / 2) / box.scrollHeight;
+    canvas.style.setProperty('--z', MAP_ZOOMS[state.mapZoom]);
+    box.scrollLeft = cx * box.scrollWidth - box.clientWidth / 2;
+    box.scrollTop = cy * box.scrollHeight - box.clientHeight / 2;
+  }
+  function centreMapOn(el) {
+    const box = $('#map-scroll');
+    if (!box || !el || box.scrollWidth <= box.clientWidth + 2) return;
+    const b = box.getBoundingClientRect(), r = el.getBoundingClientRect();
+    box.scrollLeft += (r.left + r.width / 2) - (b.left + b.width / 2);
+    box.scrollTop += (r.top + r.height / 2) - (b.top + b.height / 2);
+  }
   const PLACE_BY_ID = Object.fromEntries(PLACES.map((p) => [p.id, p]));
   const insideP = (p, [x, y]) => x >= p.x && x <= p.x + p.w && y >= p.y && y <= p.y + p.h;
   const placeOfSpot = (pt) => PLACES.filter((p) => insideP(p, pt)).sort((a, b) => a.w * a.h - b.w * b.h)[0];
@@ -1074,7 +1093,7 @@
       // label position: rotated in tall halls, under small rooms that carry a programme marker, at the top of big ones
       let tx = cx, ty = cy + 10, rot = '';
       if (tall) { ty = p.y + p.h * .4; rot = ` transform="rotate(-90 ${cx} ${ty})"`; ty += 8; }
-      else if (hasPin && p.kind === 'outside') tx = cx + 40;
+      else if (hasPin && p.kind === 'outside') tx = cx - 30;
       else if (hasPin && p.h < 100) ty = p.y + p.h + 30;
       else if (hasPin) ty = p.y + 40;
       if (p.ly) ty = p.ly;
@@ -1084,7 +1103,7 @@
     }).join('');
     const sessionPins = PLACES.filter((p) => sessionsAt(p.id).length).map((p) => {
       const [cx] = centerOf(p), cy = p.kind === 'outside' ? p.y + p.h / 2 + 2 : centerOf(p)[1] + (p.h > 90 ? 22 : 0);
-      const n = sessionsAt(p.id).length, x = p.kind === 'outside' ? p.x + 40 : cx;
+      const n = sessionsAt(p.id).length, x = p.kind === 'outside' ? p.x + p.w - 40 : cx;
       return `<g class="msp" data-zone="${p.id}" role="button" tabindex="0" aria-label="${esc(L(p.label))}" transform="translate(${x} ${cy})">
         <rect x="-27" y="-27" width="54" height="54" rx="16"/><use href="#i-calendar" x="-16" y="-16" width="32" height="32"/>${n > 1 ? `<circle cx="26" cy="-26" r="15"/><text x="26" y="-20">${n}</text>` : ''}</g>`;
     }).join('');
@@ -1099,10 +1118,13 @@
     return `<div class="map-legend">${Object.values(BOOTH_CATEGORIES).map((c) => `<span><i style="--dot:${c.color}"></i>${esc(L(c.label))}</span>`).join('')}
       <span><i class="lg-prog"></i>${t.navProgramme}</span></div>`;
   }
-  function mapBlock() {
+  function mapBlock(wide = false) {
     const t = T();
-    return `<div class="map-wrap reveal">
-        <div class="map-box crystal">${venueMap()}${mapLegend()}</div>
+    return `<div class="map-wrap reveal${wide ? ' map-wide' : ''}">
+        <div class="map-box crystal">
+          <div class="map-zoom" role="group" aria-label="${t.mapZoom}"><button type="button" class="icon-btn" data-mapzoom="-1" aria-label="${t.zoomOut}">−</button>
+            <button type="button" class="icon-btn" data-mapzoom="1" aria-label="${t.zoomIn}">+</button></div>
+          <div class="map-scroll" id="map-scroll"><div class="map-canvas" style="--z:${MAP_ZOOMS[state.mapZoom]}">${venueMap()}</div></div>${mapLegend()}</div>
         <div class="map-info crystal" id="map-info" aria-live="polite">${mapInfo(state.mapSel)}</div>
       </div>
       <p class="map-note reveal">${icon('i-info')}<span>${t.mapNote} <a href="media/map/floor-plan.jpg" target="_blank" rel="noopener">${t.mapPlanLink}</a></span></p>`;
@@ -1163,6 +1185,7 @@
     $$(`.venue [data-${kind === 'pin' ? 'pin' : 'zone'}="${id}"]`).forEach((el) => el.classList.add('sel'));
     if (kind === 'pin') VENDOR_BY_ID[id].spots.forEach((pt) => { const p = placeOfSpot(pt); if (p) $$(`.venue [data-zone="${p.id}"]`).forEach((el) => el.classList.add('sel')); });
     walkTo(kind, id);
+    centreMapOn($(`.venue [data-${kind === 'pin' ? 'pin' : 'zone'}="${id}"]`));
     const box = $('#map-info');
     box.innerHTML = mapInfo(state.mapSel);
     box.classList.remove('pop'); void box.offsetWidth; box.classList.add('pop');
@@ -1172,7 +1195,7 @@
   }
   function viewMap() {
     const t = T();
-    return `${pageBand(t.mapT, t.mapPageLead)}<div class="wrap page">${mapBlock()}</div>`;
+    return `${pageBand(t.mapT, t.mapPageLead)}<div class="wrap page">${mapBlock(true)}</div>`;
   }
 
   function checklist() {
@@ -2084,6 +2107,8 @@
     if (tCan) { cancelTicket(tCan.dataset.ticketCancel, tCan); return; }
     const mg = e.target.closest('[data-mapgo]');
     if (mg) { state.mapSel = ['zone', mg.dataset.mapgo]; [sheet, quizEl].forEach((d) => d.open && d.close()); if (state.route.name === 'map') { e.preventDefault(); selectMap('zone', mg.dataset.mapgo); } return; }
+    const mz = e.target.closest('[data-mapzoom]');
+    if (mz) { setMapZoom(Number(mz.dataset.mapzoom)); return; }
     const mpin = e.target.closest('[data-mappin]');
     if (mpin) { state.mapSel = ['pin', mpin.dataset.mappin]; return; }
     const ci = e.target.closest('[data-checkin]');

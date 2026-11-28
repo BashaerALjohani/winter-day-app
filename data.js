@@ -105,7 +105,7 @@ const SESSIONS = [
 ];
 
 // Real college floor plan (from the client), redrawn in the app. Units follow the supplied plan.
-const MAP_VIEW = { x: -20, y: -110, w: 1337, h: 1330 };
+const MAP_VIEW = { x: -20, y: -110, w: 1330, h: 1330 };
 const PLACES = [
   { id: 'outside', kind: 'outside', x: 120, y: -98, w: 1060, h: 72, label: { ar: 'الساحة الخارجية (الماراثون)', en: 'Outside area (Marathon)' } },
   { id: 'bldA', kind: 'building', x: 197, y: 38, w: 235, h: 168, label: { ar: 'مبنى A', en: 'Building A' } },
@@ -125,17 +125,17 @@ const PLACES = [
   { id: 'yard3', kind: 'yard', x: 923, y: 337, w: 197, h: 243, label: { ar: 'الفناء 3', en: 'Courtyard 3' } },
   { id: 'cafeL', kind: 'cafes', x: 349, y: 587, w: 118, h: 30, label: { ar: 'بوثات الكوفيهات', en: 'Café booths' } },
   { id: 'cafeR', kind: 'cafes', x: 846, y: 570, w: 242, h: 43, label: { ar: 'بوثات الكوفيهات', en: 'Café booths' } },
-  { id: 'toilet', kind: 'service', x: 20, y: 617, w: 98, h: 75, label: { ar: 'دورات المياه', en: 'Toilets' } },
+  { id: 'toilet', kind: 'service', x: 20, y: 617, w: 98, h: 75, label: { ar: 'الحمّامات', en: 'Toilets' } },
   { id: 'kitchen', kind: 'room', x: 118, y: 617, w: 236, h: 75, ly: 650, label: { ar: 'المطبخ', en: 'Kitchen' } },
   { id: 'hsart', kind: 'workshop', x: 354, y: 617, w: 118, h: 75, label: { ar: 'HS Art Club', en: 'HS Art Club' } },
   { id: 'theatre', kind: 'room', x: 59, y: 729, w: 236, h: 149, label: { ar: 'المسرح', en: 'Theatre' } },
   { id: 'mirror', kind: 'room', shape: 'oct', x: 629, y: 617, w: 196, h: 261, label: { ar: 'غرفة المرايا', en: 'Mirror room' } },
   { id: 'room', kind: 'room', x: 845, y: 617, w: 255, h: 299, label: { ar: 'القاعة', en: 'Room' } },
   { id: 'bayyin', kind: 'workshop', shape: 'circle', x: 129, y: 930, w: 206, h: 176, label: { ar: 'ورشة بيّن', en: 'BAYYIN' } },
-  { id: 'pottery', kind: 'workshop', x: 334, y: 934, w: 79, h: 75, label: { ar: 'فخار', en: 'Pottery' } },
-  { id: 'ghaim', kind: 'workshop', x: 452, y: 934, w: 118, h: 94, label: { ar: 'غيم', en: 'Ghaim' } },
+  { id: 'pottery', kind: 'workshop', x: 334, y: 934, w: 79, h: 75, ly: 920, label: { ar: 'فخار', en: 'Pottery' } },
+  { id: 'ghaim', kind: 'workshop', x: 452, y: 934, w: 118, h: 94, ly: 920, label: { ar: 'غيم', en: 'Ghaim' } },
   { id: 'exit', kind: 'gate', x: 491, y: 1065, w: 236, h: 55, label: { ar: 'المخرج', en: 'Exit' } },
-  { id: 'entrance2', kind: 'outside', x: 860, y: 1135, w: 300, h: 60, label: { ar: 'المدخل الثاني (الدراجات)', en: 'Second entrance (bikes)' } },
+  { id: 'entrance2', kind: 'outside', x: 840, y: 1135, w: 450, h: 60, label: { ar: 'المدخل الثاني (الدراجات)', en: 'Second entrance (bikes)' } },
 ];
 
 const BOOTH_CATEGORIES = {

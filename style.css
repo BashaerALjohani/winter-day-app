@@ -1134,3 +1134,19 @@ details p { margin: 0 0 15px; color: var(--muted); }
 /* the title's click area (.open::after) must stay inside its own row or ticket */
 .cart-row, .ticket { position: relative; }
 .cart-row .icon-btn, .tk-qr, .tk-actions { position: relative; z-index: 3; }
+/* zoomable map (bigger text on phones) and the full-width map page */
+.map-box { position: relative; }
+.map-scroll { direction: ltr; overflow: auto; border-radius: 16px; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+.map-canvas { width: calc(100% * var(--z, 1)); }
+.map-canvas .venue { width: 100%; max-height: none; }
+.map-zoom { display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 8px; }
+.map-zoom .icon-btn { width: 40px; height: 40px; font-size: 24px; line-height: 1; background: rgba(4, 11, 28, .82); border: 1px solid var(--line-2); color: var(--text); }
+.mz text { font-size: 32px; }
+.mz.k-hall text, .mz.k-booth text { font-size: 24px; }
+.mz.k-service text { font-size: 22px; }
+.map-wrap.map-wide { grid-template-columns: minmax(0, 1fr); }
+/* sheet buttons wrap instead of spilling over the edge; disabled buttons look disabled */
+.sh-more { grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); }
+.sh-more .btn, .sh-actions .btn { min-width: 0; white-space: normal; text-align: center; }
+.btn:disabled, .btn[disabled] { opacity: .45; cursor: not-allowed; box-shadow: none; filter: grayscale(.3); }
+@media (max-width: 640px) { .map-scroll { max-height: 78vh; } }
