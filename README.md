@@ -1,51 +1,19 @@
-# The Winter Day – تطبيق الفعالية
+# The Winter Day – updated app (Unit 28)
 
-تطبيق ويب لفعالية The Winter Day (Elevate Events) بالعربي والإنجليزي: الرئيسية، البرنامج، البوثات، المفضلة، المعلومات.
+The Winter Day event app (Elevate Events, **3 December 2026**, ITC Madinah), updated in Unit 28 with three change requests.
+Live: https://bashaeraljohani.github.io/winter-day-app/ · Before version (Unit 22): https://bashaeraljohani.github.io/winter-day-programme/
 
-## الملفات
-- `index.html` هيكل التطبيق (الشريط العلوي وشريط التبويبات)
-- `style.css` التصميم («ليلة الكريستال») بألوان هوية الفعالية
-- `app.js` الشاشات والتنقل والبحث والمفضلة واللغتين
-- `data.js` **كل المحتوى**: الورش، الفقرات، البوثات ومنتجاتها، الأسعار، الأسئلة، خريطة اليوم
-- `art.js` رسومات المنتجات والورش
-- `manifest.webmanifest` و `sw.js` يخلون الموقع **تطبيق يتثبّت** على الجوال ويشتغل **بدون نت**
-- `media/` فيديو خلفية الواجهة، الأيقونات، كود QR، و `media/photos` صور المنتجات والبوثات والورش
+## What changed
+- **CR1 – Unit 22 feedback:** the new event logo (header, home, splash, app icon, winter card), the real date (3 December 2026) and times, and a map drawn from the real college floor plan.
+- **CR2 – official logo and real data:** workshops, activities, vendors, places and prices come from the client Excel "Open Day Activity and Vendor List" and the vendor menus. Items that are not confirmed show "To be confirmed" and cannot be booked.
+- **CR3 – one integrated app:** programme → add to cart → confirm with a name → QR ticket → place on the real map. The marathon has 30 confirmed places and a reserve list up to 50. There is a ticket page (opened by scanning the QR) and an organiser view with check-in.
 
-## مميزات التطبيق
-- تصميم «ليلة الكريستال»: ليل شتوي، شفق هادئ، حواف كريستالية، وخطوط فاخرة
-- واجهة كاملة الشاشة: سماء شتوية بالشفق والقمر، تلال ثلجية وأشجار صنوبر، و**ثلج تفاعلي** (يبتعد عن الإصبع، والضغطة تنثره)، وعد تنازلي يتحول لـ«جارية الآن» يوم الفعالية
-- **رجل الثلج** يسلّم لما تضغطين عليه، ويمشي على مواعيد اليوم في الرئيسية، ويذوب عند الختام ويرجع من جديد (ويوم الفعالية يوقف عند الوقت الحالي)
-- الرئيسية أقسام واضحة بالتناوب (ليل / ثلج): 01 الورش، 02 البرنامج، 03 البوثات، 04 خريطة اليوم، 05 تجربتك، 06 زيارتك
-- الورش بخطوات واضحة، وكل ورشة: رقمها، وش تطلعين فيه، المدة، القاعة، المقاعد، وزر لكل فترة
-- البوثات بتبويب لكل قسم (كوفيهات، أسر منتجة، أكسسوارات، ملابس)، وصفحة البوثات مقسّمة بنفس الأقسام
-- **خريطة اليوم** التفاعلية: اضغطي أي بوث أو قاعة أو مكان وتطلع تفاصيله (توضيحية لين تتأكد الأماكن، وتتعدل من `MAP_ZONES` في data.js)
-- **«جهّزي نفسك للشتاء»**: قائمة تجهيزات تنحفظ في الجوال
-- لمسات شتوية: زر ❄ «خلّيها تثلج» فوق كل الصفحات، جليد معلّق تحت الشريط العلوي، وثلج متراكم فوق البطاقات
-- **«اكتشفي يومك»**: 3 أسئلة بالصور تطلع لك شخصيتك الشتوية وخطة يومك (ورشة + مشروب + منتج)، وتنحفظ بضغطة في المفضلة
-- **«بطاقتي الشتوية»**: صورة جاهزة باسمك وخطتك و QR التطبيق، تنحفظ أو تنشارك مباشرة
-- البرنامج **خط زمني أو جدول** (زر للتبديل)، مع بحث وتصفية، ورجل الثلج ينزل مع التمرير على الخط ويذوب في آخره
-- البوثات ببطاقات صور كاملة، وصفحة لكل بوث ومنتجاته بالأسعار
-- المفضلة ♡ للفقرات والبوثات والمنتجات (تنحفظ في الجوال)
-- مشاركة أي فقرة أو بوث أو منتج برابط مباشر، وإضافة الورشة للتقويم مع تذكير قبلها بـ 15 دقيقة
-- حركة البطاقات مع الماوس، وظهور الأقسام مع التمرير (وتتوقف لو الجهاز مفعّل «تقليل الحركة»)
-- تثبيت التطبيق على الشاشة الرئيسية، ويشتغل بدون نت
-- عربي وإنجليزي، ويناسب الجوال والكمبيوتر
+## Files
+- `data.js` – all event data: `EVENT`, `WORKSHOPS`, `TBC_WORKSHOPS`, `ACTIVITIES`, `PLACES` (the floor plan), `VENDORS`, `FAQ`, `QUIZ`.
+- `app.js` – screens, cart, tickets, organiser view, map, Arabic/English.
+- `booking/Code.gs` – the Google Apps Script web app (Google Sheet "Bookings"). Version 2 keeps the Unit 22 requests working.
+- `style.css`, `art.js`, `index.html`, `sw.js`, `manifest.webmanifest`.
 
-## تحديث المحتوى (data.js)
-كل نص له نسختين: `ar` و `en`.
-- **الورش:** `WORKSHOPS`. كل ورشة تتكرر تلقائيًا في الفترتين (`WORKSHOP_SLOTS`)، والمقاعد في `EVENT.workshopSeats`.
-- **باقي الفقرات:** `OTHER_SESSIONS`. الفقرة بدون وقت (`start: null`) تظهر «يُعلن قريبًا».
-- **البوثات:** `VENDORS`، ولكل بوث `products` بالاسم والسعر، ورقم البوث في `location`.
-- **الصور:** كل عنصر له `photo` (صورة حقيقية في `media/photos`) و `art` (رسمة تظهر لو الصورة ما تحمّلت). لما توصل صور البوثات، حطيها في `media/photos` وغيّري المسار. حقوق الصور الحالية في `CREDITS.md`.
-- **الأسعار:** سعر كل منتج في `price` (بالريال، للعرض فقط). ما فيه تذكرة دخول.
-
-الأسماء والأماكن والأسعار للحين تجريبية لين يوصل الرسمي من فريق Event Management.
-
-## روابط مفيدة للعرض
-- `?lang=en` يفتح التطبيق بالإنجليزي.
-- `?now=10:45` يشغّل التطبيق كأن الساعة 10:45 يوم الفعالية (عشان تجربين «جارية الآن» في الواجهة والبرنامج).
-- `#/booth/cozy-knits` يفتح بوث معيّن، و `#/session/w1-1` فقرة، و `#/product/frost/earrings` منتج.
-
-## بعد أي تعديل (بعد الرفع)
-غيّري رقم النسخة في أول `sw.js` (مثلًا `winterday-v1` إلى `winterday-v2`) عشان يوصل التحديث للي ثبّتوا التطبيق.
-التثبيت والعمل بدون نت يشتغلون لما يكون الموقع مرفوع على الإنترنت (https)، مو من ملف على الجهاز.
+## Booking system
+The app calls the web app in `EVENT.bookingUrl`. Until the web app runs version 2, bookings are kept on the device ("test mode" note).
+To switch on version 2: open the Apps Script project of the "Winter Day Bookings" sheet → replace `Code.gs` with `booking/Code.gs` → run `setup` once (the organiser code appears in the **Settings** tab) → Deploy → Manage deployments → Edit → New version → Deploy. The URL stays the same.

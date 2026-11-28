@@ -31,21 +31,21 @@
       tileCardT: 'بطاقتي الشتوية', tileCardD: 'صمّمي بطاقتك وشاركيها مع صاحباتك.',
       tileGuests: 'زائرة متوقعة', guests: (n) => `+${n.toLocaleString('en')}`,
       featuredTitle: 'مختارات شتوية', seeAll: 'عرض الكل',
-      boothsLead: (c, t) => `${arCount(c, ['بوث واحد', 'بوثين', 'بوثات', 'بوث'])} مؤكدة للحين، والهدف ${t} بوث.`,
+      boothsLead: (c) => `${c} بوث مؤكد من قائمة العميل، منها 10 أسر منتجة.`,
       vendorsIn: (n) => arCount(n, ['بوث واحد', 'بوثين', 'بوثات', 'بوث']),
-      infoVendors: 'البوثات', vendorsInfo: (c, t) => `${c} بوثات مؤكدة · الهدف ${t}`,
+      infoVendors: 'البوثات', vendorsInfo: (c) => `${c} بوث مؤكد (منها 10 أسر منتجة)`,
       progTitle: 'برنامج اليوم', progLead: 'اضغطي على أي فقرة لتفاصيلها، وعلى القلب لحفظها في المفضلة.',
       searchProg: 'ابحثي عن فقرة أو مكان…', searchProgAria: 'بحث في البرنامج', filterAria: 'تصفية', all: 'الكل',
       sessionsCount: (n) => arCount(n, ['فقرة واحدة', 'فقرتين', 'فقرات', 'فقرة']),
-      badgeLive: 'جارية الآن', badgePast: 'انتهت', seats: (n) => `${n} مقاعد`,
-      seatsLong: (n) => `${n} أشخاص بالكثير في كل فترة`, tbc: 'يُعلن قريبًا',
+      badgeLive: 'جارية الآن', badgePast: 'انتهت', seats: (n) => `${n} ${n <= 10 ? 'مقاعد' : 'مقعد'}`,
+      seatsLong: (n) => `${n} أشخاص بالكثير في كل فترة`, tbc: 'بانتظار التأكيد', allDay: 'طوال اليوم',
       slotLabel: (n) => (n === 1 ? 'الفترة الأولى' : 'الفترة الثانية'), slotsTitle: 'فترات الورشة',
       bookTitle: 'احجزي مقعدك', seatsLeft: (l, c) => (l ? `باقي ${l} من ${c}` : 'مكتملة'),
       bookNameLabel: 'اكتبي اسمك عشان نحجز لك', bookNamePh: 'اسمك', bookBtn: 'احجزي',
       bookNote: 'الاسم بس، بدون إيميل ولا جوال.', bookedMine: 'مقعدك محجوز في هذي الفترة', bookCancel: 'إلغاء الحجز',
       bookClosed: 'الحجز انتهى لهذي الفترة', bookFull: 'الفترة مكتملة، جربي الفترة الثانية.', bookLoading: 'جاري تحميل المقاعد…',
       bookErrNet: 'ما قدرنا نوصل للحجز، تأكدي من الإنترنت.', bookRetry: 'حاولي مرة ثانية',
-      bookErr: { full: 'امتلت الفترة قبل ما نحجز لك، جربي الفترة الثانية.', clash: 'عندك ورشة محجوزة في نفس الوقت.',
+      bookErr: { mine: 'حاجزتها من قبل.', bad: 'ما ينفع الحجز فيها.', full: 'امتلت قبل ما نحجز لك.', clash: 'عندك ورشة محجوزة في نفس الوقت.',
         same: 'حاجزة هذي الورشة في الفترة الثانية.', name: 'اكتبي اسمك أول.', closed: 'الحجز انتهى لهذي الفترة.' },
       bookedToast: 'انحجز مقعدك ✓', cancelToast: 'انلغى حجزك', seatMine: 'محجوز ✓', seatLeft: (n) => `باقي ${n}`, seatFull: 'مكتملة',
       favAdd: (t) => `إضافة «${t}» للمفضلة`, favRemove: (t) => `إزالة «${t}» من المفضلة`,
@@ -56,14 +56,14 @@
       moreSoonD: 'نضيفها هنا أول ما تتأكد.', found: 'فيه:',
       productsCount: (n) => arCount(n, ['منتج واحد', 'منتجين', 'منتجات', 'منتج']),
       back: 'كل البوثات', productsTitle: 'المنتجات', similar: 'بوثات مشابهة',
-      pricesNote: 'الأسعار للعرض فقط، وما فيه دفع في التطبيق.', money: (n) => `${n} ر.س`,
+      pricesNote: 'الأسعار من منيو البوث، والدفع عند البوث مو في التطبيق.', money: (n) => (n == null ? 'السعر عند البوث' : `${n} ر.س`),
       favTitle: 'المفضلة', favLead: 'كل اللي عجبك في مكان واحد.',
       favSessions: 'الفقرات', favVendors: 'البوثات', favProducts: 'المنتجات',
       favEmptyT: 'ما حفظتي شي للحين', favEmptyD: 'اضغطي على القلب بجانب أي فقرة أو بوث أو منتج، ويوصل هنا.',
       browseProg: 'تصفحي البرنامج', browseBooths: 'تصفحي البوثات', from: (v) => `من ${v}`,
       infoTitle: 'معلومات مهمة', infoDate: 'التاريخ', infoTime: 'الوقت', infoPlace: 'المكان',
       infoWorkshops: 'الورش', infoGuests: 'الحضور المتوقع',
-      workshopsInfo: (w, n) => `${w} ورش · فترتين · ${n} مقاعد لكل فترة`, guestsLong: (n) => `+${n.toLocaleString('en')} طالبة`,
+      workshopsInfo: (w) => `${w} ورش مؤكدة · فترتين (9:20 و10:30) · 10–15 مقعد`, guestsLong: (n) => `+${n.toLocaleString('en')} طالبة`,
       aboutTitle: 'عن المنظّم', faqTitle: 'أسئلة شائعة', helpTitle: 'تحتاجين مساعدة؟',
       share: 'مشاركة', addCal: 'أضيفي للتقويم', openBooth: 'زيارة البوث', linkCopied: 'انسخ الرابط',
       savedToast: 'انحفظ في المفضلة', removedToast: 'انشال من المفضلة', seeFavs: 'عرض المفضلة', calToast: 'نزل ملف التقويم',
@@ -73,30 +73,53 @@
       iosHint: 'على الآيفون: اضغطي زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».',
       quizTitle: 'اكتشفي يومك الشتوي', qBack: 'رجوع', yourPersona: 'شخصيتك في The Winter Day',
       planWorkshop: 'ورشتك', planDrink: 'مشروبك', planShop: 'من البوثات',
-      savePlan: 'احفظي خطتي', planSaved: 'انحفظت خطتك في المفضلة', makeCard: 'سوّي بطاقتي', retake: 'من جديد',
+      savePlan: 'احفظي خطتي في المفضلة', planSaved: 'انحفظت خطتك في المفضلة', makeCard: 'سوّي بطاقتي', retake: 'من جديد',
       makerTitle: 'بطاقتي الشتوية', makerLead: 'بطاقة باسمك وخطة يومك، جاهزة تشاركينها.',
       namePh: 'اسمك (اختياري)', nameAria: 'الاسم على البطاقة', shareCard: 'شاركي البطاقة', saveCard: 'حفظ الصورة',
       cardMy: 'يومي في', cardDefault: 'يومي الشتوي', cardScan: 'امسحي الكود وافتحي التطبيق',
       cardHint: 'جاوبي «اكتشفي يومك» عشان تطلع خطتك وشخصيتك في البطاقة.',
-      smAria: 'رجل الثلج يسلّم عليك', smHello: ['أهلًا فيكِ! نلقاكِ 17 ديسمبر', 'المسي الثلج حولي ✨', 'جربي «اكتشفي يومك»!'], smDance: 'أرقص من الوناسة 🎶', smSneeze: 'هاتشو! ❄️',
-      secWsK: 'الورش', secWsT: 'ورش تطلعين منها بشي من صنع يدك', secWsS: (n, s) => `${n} ورش · كل ورشة فترتين · ${s} مقاعد بالفترة`,
+      smAria: 'رجل الثلج يسلّم عليك', smHello: ['أهلًا فيكِ! نلقاكِ 3 ديسمبر', 'المسي الثلج حولي ✨', 'جربي «اكتشفي يومك»!'], smDance: 'أرقص من الوناسة 🎶', smSneeze: 'هاتشو! ❄️',
+      secWsK: 'الورش', secWsT: 'ورش تطلعين منها بشي من صنع يدك', secWsS: (n, x) => `${n} ورش مؤكدة · كل ورشة فترتين · و${x} ورش بانتظار التأكيد`,
       secProgK: 'البرنامج', secProgT: 'يومك من البداية للختام', secProgS: 'رجل الثلج يمشي على مواعيد اليوم. اضغطي أي وقت لتفاصيله.',
-      fullProg: 'البرنامج كامل', stops: ['الافتتاح', 'الورش (1)', 'الورش (2)', 'التحديات', 'الجوائز', 'الختام'],
+      fullProg: 'البرنامج كامل', stops: ['الماراثون', 'الورش (1)', 'الفيلم', 'الورش (2)', 'النهاية'],
       secBoothsK: 'البوثات', secBoothsT: 'بوثات وكوفيهات بنكهة الشتاء',
-      wsSteps: [['اختاري ورشتك', '4 ورش يدوية'], ['اختاري الفترة', 'الأولى أو الثانية'], ['تطلعين بقطعتك', 'من صنع يدك']],
-      wsTake: 'تطلعين بـ', wsMins: '45 دقيقة', slotShort: (n) => (n === 1 ? 'الفترة الأولى' : 'الفترة الثانية'),
+      wsSteps: [['اختاري ورشتك والفترة', '5 ورش مؤكدة'], ['أضيفيها للسلة', 'وأكّدي من «حجوزاتي»'], ['تذكرة QR', 'ابرزيها عند الورشة']],
+      wsTake: 'تطلعين بـ', wsPrice: 'السعر', wsMins: '60 دقيقة', slotShort: (n) => (n === 1 ? 'الفترة الأولى' : 'الفترة الثانية'),
       boothTabsAria: 'أقسام البوثات', allInCat: (c) => `كل ${c}`,
       mapK: 'خريطة اليوم', mapT: 'اعرفي وين كل شي', mapS: 'اضغطي على أي بوث أو قاعة أو مكان لتفاصيله.',
-      mapNote: 'الخريطة توضيحية، وتتحدث أول ما تتأكد الأماكن.', mapStartT: 'ابدئي من البوابة', mapRoom: (n) => `قاعة ${n}`,
+      mapNote: 'الخريطة مرسومة من مخطط الكلية اللي أرسله العميل. الأماكن خارج المباني تقريبية.', mapStartT: 'ابدئي من البوابة', mapRoom: (n) => `قاعة ${n}`,
       mapHere: 'الفقرات هنا', mapBoothsHere: 'البوثات هنا', mapPick: 'أو اختاري مكان:', boothNo: (n) => `بوث ${n}`,
       checkT: 'جهّزي نفسك للشتاء', checkS: 'قائمة صغيرة قبل تجين، تنحفظ في جوالك.',
-      checkItems: ['شال أو جاكيت خفيف للجو البارد', 'جوال مشحون عشان الصور', 'وصول بدري لو تبين ورشة (10 مقاعد بس)', 'كيس صغير لمشترياتك من البوثات'],
-      checkDone: 'جاهزة للشتاء! نلقاكِ 17 ديسمبر', snowOn: 'خلّيها تثلج', snowOff: 'وقّفي الثلج',
+      checkItems: ['شال أو جاكيت خفيف للجو البارد', 'جوال مشحون عشان الصور', 'احجزي ورشتك من التطبيق وخذي تذكرة QR', 'كيس صغير لمشترياتك من البوثات'],
+      checkDone: 'جاهزة للشتاء! نلقاكِ 3 ديسمبر', snowOn: 'خلّيها تثلج', snowOff: 'وقّفي الثلج',
       secYouK: 'تجربتك', secYouT: 'خلّي اليوم يشبهك',
       secVisitK: 'زيارتك', secVisitT: 'كل اللي تحتاجينه قبل تجين', moreInfo: 'معلومات وأسئلة شائعة',
       viewTimeline: 'خط زمني', viewTable: 'جدول', viewAria: 'طريقة العرض',
       colTime: 'الوقت', colSession: 'الفقرة', colPlace: 'المكان',
       nowAt: (x) => `الآن ${x}`, meltedMsg: 'ذاب الثلج… شكرًا لكن!',
+      navMap: 'الخريطة', navBookings: 'حجوزاتي', regBadge: 'بالتسجيل', regChip: 'تحتاج تسجيل', regNeeded: 'تحتاج تسجيل من التطبيق', noReg: 'بدون تسجيل',
+      seatsReserve: (c, m) => `${c} مقعد مؤكد، وبعدها احتياط لين ${m}`,
+      tbcNote: 'هذي الورشة ما تأكدت من العميل للحين، فالحجز فيها مقفل.',
+      showOnMap: 'وريني المكان في الخريطة', addCart: 'أضيفي للسلة', inCart: 'في السلة ✓', removeCart: 'شيليها من السلة', goCart: 'روحي لحجوزاتي',
+      cartToast: 'انضافت للسلة ✓', cartHint: 'تقدرين تضيفين أكثر من حجز وتأكدينها مرة وحدة من «حجوزاتي».',
+      reserveNoteBefore: 'المقاعد المؤكدة خلصت، والتسجيل الحين يروح لقائمة الاحتياط.',
+      cartClash: (x) => `تتعارض مع «${x}» في نفس الوقت`, cartSame: 'عندك نفس الورشة في الفترة الثانية.',
+      bookingsTitle: 'حجوزاتي', bookingsLead: 'السلة والتذاكر في مكان واحد.',
+      cartTitle: 'السلة', cartEmptyT: 'السلة فاضية', cartEmptyD: 'افتحي ورشة أو الماراثون أو الفيلم واضغطي «أضيفي للسلة».',
+      cartName: 'اسمك للحجز', cartConfirm: (n) => (n === 1 ? 'أكّدي الحجز' : `أكّدي ${n} حجوزات`), cartNote: 'الاسم بس، بدون إيميل ولا جوال.',
+      ticketsTitle: 'تذاكري', ticketsEmpty: 'ما عندك تذاكر للحين.', ticketOk: 'مؤكد', ticketReserve: 'قائمة الاحتياط', ticketIn: 'تم الدخول ✓', ticketCancelled: 'ملغي',
+      ticketShow: 'ابرزي الكود عند الدخول.', ticketCode: 'رقم التذكرة', ticketCancel: 'إلغاء الحجز', ticketMap: 'المكان في الخريطة',
+      bookedN: (n) => (n === 1 ? 'انحجز ✓ تذكرتك جاهزة' : `انحجزت ${n} حجوزات ✓`), reserveNote: 'الماراثون مكتمل (30)، وانضفتي لقائمة الاحتياط.',
+      seatsOf: (l, c) => (l ? `باقي ${l} من ${c}` : 'مكتملة'), reserveLeft: (l) => `احتياط: باقي ${l}`,
+      localMode: 'وضع تجريبي: الحجز ينحفظ في هذا الجهاز بس لين يتفعّل نظام الحجز الجديد.',
+      orgTitle: 'لوحة المنظّمين', orgLead: 'عدد الحجوزات لكل فقرة، وتسجيل دخول التذاكر.', orgKey: 'رمز المنظّمين', orgKeyPh: 'اكتبي الرمز', orgEnter: 'دخول',
+      orgBad: 'الرمز غلط.', orgCheckPh: 'رقم التذكرة WD-…', orgCheck: 'تسجيل دخول تذكرة', orgChecked: (x) => `تم الدخول: ${x}`, orgNotFound: 'ما لقينا التذكرة.',
+      orgAlready: 'هذي التذكرة دخلت من قبل.', orgCol: ['الفقرة', 'الوقت', 'مؤكد', 'احتياط', 'دخلوا'], orgList: 'كل الحجوزات', orgSearch: 'ابحثي بالاسم أو رقم التذكرة',
+      orgLink: 'للمنظّمين: لوحة الحجوزات', orgRefresh: 'تحديث', orgLogout: 'خروج',
+      ticketTitle: 'التذكرة', ticketCheckIn: 'سجّلي دخولها', ticketUnknown: 'التذكرة غير موجودة.',
+      quickTitle: 'وصول سريع', planHint: 'زر الحفظ يحط الورشة والمشروب والبوث في «المفضلة» على جوالك. وللحجز أضيفي الورشة للسلة.', bookPlanWs: 'أضيفي الورشة للسلة',
+      mapPlanLink: 'شوفي المخطط الأصلي', mapPageLead: 'مرسومة من مخطط الكلية. اضغطي على أي مكان أو رقم.', outsideNote: 'مكان تقريبي خارج المباني.',
+      mapNothing: 'ما فيه فقرات أو بوثات هنا.', noMenu: 'المنيو والأسعار عند البوث.', menuOnline: 'المنيو في موقعهم', menusTitle: 'المنيو',
       am: 'ص', pm: 'م', locale: 'ar-u-ca-gregory-nu-latn',
     },
     en: {
@@ -114,21 +137,21 @@
       tileCardT: 'My winter card', tileCardD: 'Design your card and share it with friends.',
       tileGuests: 'Expected guests', guests: (n) => `${n.toLocaleString('en')}+`,
       featuredTitle: 'Winter picks', seeAll: 'See all',
-      boothsLead: (c, t) => `${enCount(c, 'booth', 'booths')} confirmed so far, aiming for ${t}.`,
+      boothsLead: (c) => `${c} confirmed booths from the client list, including 10 home businesses.`,
       vendorsIn: (n) => enCount(n, 'booth', 'booths'),
-      infoVendors: 'Booths', vendorsInfo: (c, t) => `${c} confirmed · aiming for ${t}`,
+      infoVendors: 'Booths', vendorsInfo: (c) => `${c} confirmed (incl. 10 home businesses)`,
       progTitle: 'Today’s programme', progLead: 'Tap a session for details, and the heart to save it.',
       searchProg: 'Search sessions or places…', searchProgAria: 'Search the programme', filterAria: 'Filter', all: 'All',
       sessionsCount: (n) => enCount(n, 'session', 'sessions'),
       badgeLive: 'On now', badgePast: 'Ended', seats: (n) => `${n} places`,
-      seatsLong: (n) => `Up to ${n} people per slot`, tbc: 'Coming soon',
+      seatsLong: (n) => `Up to ${n} people per slot`, tbc: 'To be confirmed', allDay: 'All day',
       slotLabel: (n) => `Slot ${n}`, slotsTitle: 'Workshop slots',
       bookTitle: 'Book your seat', seatsLeft: (l, c) => (l ? `${l} of ${c} left` : 'Full'),
       bookNameLabel: 'Your name for the booking', bookNamePh: 'Your name', bookBtn: 'Book',
       bookNote: 'Just your name. No email or phone.', bookedMine: 'Your seat in this slot is booked', bookCancel: 'Cancel booking',
       bookClosed: 'Booking for this slot has closed', bookFull: 'This slot is full. Try the other slot.', bookLoading: 'Loading seats…',
       bookErrNet: 'We could not reach the bookings. Check your internet.', bookRetry: 'Try again',
-      bookErr: { full: 'This slot filled up. Try the other slot.', clash: 'You already have a workshop booked at this time.',
+      bookErr: { mine: 'You already booked this.', bad: 'This cannot be booked.', full: 'This filled up before we could book it.', clash: 'You already have a workshop booked at this time.',
         same: 'You already booked this workshop in the other slot.', name: 'Please write your name first.', closed: 'Booking for this slot has closed.' },
       bookedToast: 'Your seat is booked ✓', cancelToast: 'Your booking is cancelled', seatMine: 'Booked ✓', seatLeft: (n) => `${n} left`, seatFull: 'Full',
       favAdd: (t) => `Add “${t}” to favourites`, favRemove: (t) => `Remove “${t}” from favourites`,
@@ -139,14 +162,14 @@
       moreSoonD: 'We’ll add them here once they’re confirmed.', found: 'Has:',
       productsCount: (n) => enCount(n, 'product', 'products'),
       back: 'All booths', productsTitle: 'Products', similar: 'Similar booths',
-      pricesNote: 'Prices are for information only. No payment in the app.', money: (n) => `${n} SAR`,
+      pricesNote: 'Prices come from the booth menus. You pay at the booth, not in the app.', money: (n) => (n == null ? 'Price at the booth' : `${n} SAR`),
       favTitle: 'Favourites', favLead: 'Everything you liked, in one place.',
       favSessions: 'Sessions', favVendors: 'Booths', favProducts: 'Products',
       favEmptyT: 'Nothing saved yet', favEmptyD: 'Tap the heart next to any session, booth or product to see it here.',
       browseProg: 'Browse the programme', browseBooths: 'Browse the booths', from: (v) => `at ${v}`,
       infoTitle: 'Good to know', infoDate: 'Date', infoTime: 'Time', infoPlace: 'Location',
       infoWorkshops: 'Workshops', infoGuests: 'Expected guests',
-      workshopsInfo: (w, n) => `${w} workshops · 2 slots · ${n} places each`, guestsLong: (n) => `${n.toLocaleString('en')}+ students`,
+      workshopsInfo: (w) => `${w} confirmed workshops · 2 slots (9:20 and 10:30) · 10–15 places`, guestsLong: (n) => `${n.toLocaleString('en')}+ students`,
       aboutTitle: 'About the organiser', faqTitle: 'FAQs', helpTitle: 'Need help?',
       share: 'Share', addCal: 'Add to calendar', openBooth: 'Visit the booth', linkCopied: 'Link copied',
       savedToast: 'Saved to favourites', removedToast: 'Removed from favourites', seeFavs: 'See favourites', calToast: 'Calendar file downloaded',
@@ -156,42 +179,66 @@
       iosHint: 'On iPhone: tap Share, then “Add to Home Screen”.',
       quizTitle: 'Discover your winter day', qBack: 'Back', yourPersona: 'Your Winter Day persona',
       planWorkshop: 'Your workshop', planDrink: 'Your drink', planShop: 'From the booths',
-      savePlan: 'Save my plan', planSaved: 'Your plan is saved to favourites', makeCard: 'Make my card', retake: 'Start again',
+      savePlan: 'Save my plan to Favourites', planSaved: 'Your plan is saved to favourites', makeCard: 'Make my card', retake: 'Start again',
       makerTitle: 'My winter card', makerLead: 'A card with your name and your plan, ready to share.',
       namePh: 'Your name (optional)', nameAria: 'Name on the card', shareCard: 'Share the card', saveCard: 'Save image',
       cardMy: 'My day at', cardDefault: 'My winter day', cardScan: 'Scan to open the app',
       cardHint: 'Take “Discover your day” to put your persona and plan on the card.',
-      smAria: 'Say hi to the snowman', smHello: ['Hi! See you on 17 December', 'Touch the snow around me ✨', 'Try “Discover your day”!'], smDance: 'Dancing for joy 🎶', smSneeze: 'Achoo! ❄️',
-      secWsK: 'Workshops', secWsT: 'Make something of your own', secWsS: (n, s) => `${n} workshops · 2 slots each · ${s} places per slot`,
+      smAria: 'Say hi to the snowman', smHello: ['Hi! See you on 3 December', 'Touch the snow around me ✨', 'Try “Discover your day”!'], smDance: 'Dancing for joy 🎶', smSneeze: 'Achoo! ❄️',
+      secWsK: 'Workshops', secWsT: 'Make something of your own', secWsS: (n, x) => `${n} confirmed workshops · 2 slots each · ${x} more to be confirmed`,
       secProgK: 'Programme', secProgT: 'Your day, start to finish', secProgS: 'Our snowman walks through the day. Tap any time for details.',
-      fullProg: 'Full programme', stops: ['Opening', 'Workshops 1', 'Workshops 2', 'Challenges', 'Prizes', 'Closing'],
+      fullProg: 'Full programme', stops: ['Marathon', 'Workshops 1', 'Movie', 'Workshops 2', 'End'],
       secBoothsK: 'Booths', secBoothsT: 'Booths & cafés with a winter flavour',
-      wsSteps: [['Pick a workshop', '4 hands-on workshops'], ['Pick a slot', 'First or second'], ['Take it home', 'Made by you']],
-      wsTake: 'You leave with', wsMins: '45 min', slotShort: (n) => (n === 1 ? 'Slot 1' : 'Slot 2'),
+      wsSteps: [['Pick a workshop and slot', '5 confirmed workshops'], ['Add it to the cart', 'Confirm in “My bookings”'], ['QR ticket', 'Show it at the workshop']],
+      wsTake: 'You leave with', wsPrice: 'Price', wsMins: '60 min', slotShort: (n) => (n === 1 ? 'Slot 1' : 'Slot 2'),
       boothTabsAria: 'Booth categories', allInCat: (c) => `All ${c.toLowerCase()}`,
       mapK: 'Map', mapT: 'Find your way around', mapS: 'Tap any booth, room or area for details.',
-      mapNote: 'Illustrative map, updated once locations are confirmed.', mapStartT: 'Start at the gate', mapRoom: (n) => `Room ${n}`,
+      mapNote: 'Drawn from the college floor plan sent by the client. Places outside the buildings are approximate.', mapStartT: 'Start at the gate', mapRoom: (n) => `Room ${n}`,
       mapHere: 'Happening here', mapBoothsHere: 'Booths here', mapPick: 'Or pick a place:', boothNo: (n) => `Booth ${n}`,
       checkT: 'Get ready for winter', checkS: 'A little list before you come, saved on your phone.',
-      checkItems: ['A light scarf or jacket for the cool air', 'A charged phone for photos', 'Arrive early for a workshop (only 10 places)', 'A small bag for your booth finds'],
-      checkDone: 'Ready for winter! See you on 17 December', snowOn: 'Let it snow', snowOff: 'Stop the snow',
+      checkItems: ['A light scarf or jacket for the cool air', 'A charged phone for photos', 'Book your workshop in the app and keep your QR ticket', 'A small bag for your booth finds'],
+      checkDone: 'Ready for winter! See you on 3 December', snowOn: 'Let it snow', snowOff: 'Stop the snow',
       secYouK: 'Your experience', secYouT: 'Make the day yours',
       secVisitK: 'Your visit', secVisitT: 'Everything you need before you come', moreInfo: 'Info & FAQs',
       viewTimeline: 'Timeline', viewTable: 'Table', viewAria: 'View',
       colTime: 'Time', colSession: 'Session', colPlace: 'Location',
       nowAt: (x) => `Now ${x}`, meltedMsg: 'The snow has melted… thank you!',
+      navMap: 'Map', navBookings: 'My bookings', regBadge: 'Registration', regChip: 'Needs registration', regNeeded: 'Registration in the app', noReg: 'No registration',
+      seatsReserve: (c, m) => `${c} confirmed places, then a reserve list up to ${m}`,
+      tbcNote: 'This workshop is not confirmed by the client yet, so booking is closed.',
+      showOnMap: 'Show on the map', addCart: 'Add to cart', inCart: 'In your cart ✓', removeCart: 'Remove from cart', goCart: 'Go to my bookings',
+      cartToast: 'Added to your cart ✓', cartHint: 'Add more than one booking and confirm them together in “My bookings”.',
+      reserveNoteBefore: 'The confirmed places are full. New sign-ups go to the reserve list.',
+      cartClash: (x) => `Clashes with “${x}” at the same time`, cartSame: 'You already have this workshop in the other slot.',
+      bookingsTitle: 'My bookings', bookingsLead: 'Your cart and tickets in one place.',
+      cartTitle: 'Cart', cartEmptyT: 'Your cart is empty', cartEmptyD: 'Open a workshop, the marathon or the movie and tap “Add to cart”.',
+      cartName: 'Your name for the booking', cartConfirm: (n) => (n === 1 ? 'Confirm booking' : `Confirm ${n} bookings`), cartNote: 'Just your name. No email or phone.',
+      ticketsTitle: 'My tickets', ticketsEmpty: 'No tickets yet.', ticketOk: 'Confirmed', ticketReserve: 'Reserve list', ticketIn: 'Checked in ✓', ticketCancelled: 'Cancelled',
+      ticketShow: 'Show this code at the entrance.', ticketCode: 'Ticket', ticketCancel: 'Cancel booking', ticketMap: 'Place on the map',
+      bookedN: (n) => (n === 1 ? 'Booked ✓ Your ticket is ready' : `${n} bookings confirmed ✓`), reserveNote: 'The marathon is full (30), so you are on the reserve list.',
+      seatsOf: (l, c) => (l ? `${l} of ${c} left` : 'Full'), reserveLeft: (l) => `Reserve: ${l} left`,
+      localMode: 'Test mode: bookings are saved on this device only until the new booking system is switched on.',
+      orgTitle: 'Organiser view', orgLead: 'Bookings for each session, and ticket check-in.', orgKey: 'Organiser code', orgKeyPh: 'Type the code', orgEnter: 'Enter',
+      orgBad: 'Wrong code.', orgCheckPh: 'Ticket number WD-…', orgCheck: 'Check in a ticket', orgChecked: (x) => `Checked in: ${x}`, orgNotFound: 'Ticket not found.',
+      orgAlready: 'This ticket is already checked in.', orgCol: ['Session', 'Time', 'Confirmed', 'Reserve', 'Checked in'], orgList: 'All bookings', orgSearch: 'Search by name or ticket',
+      orgLink: 'For organisers: bookings view', orgRefresh: 'Refresh', orgLogout: 'Log out',
+      ticketTitle: 'Ticket', ticketCheckIn: 'Check in', ticketUnknown: 'Ticket not found.',
+      quickTitle: 'Quick access', planHint: 'Saving puts your workshop, drink and booth in “Favourites” on this phone. To book, add the workshop to your cart.', bookPlanWs: 'Add the workshop to my cart',
+      mapPlanLink: 'See the original plan', mapPageLead: 'Drawn from the college floor plan. Tap any place or number.', outsideNote: 'Approximate place outside the buildings.',
+      mapNothing: 'No sessions or booths here.', noMenu: 'Menu and prices at the booth.', menuOnline: 'Menu on their website', menusTitle: 'Menu',
       am: 'AM', pm: 'PM', locale: 'en-GB',
     },
   };
 
   const VENDOR_BY_ID = Object.fromEntries(VENDORS.map((v) => [v.id, v]));
-  const ROUTES = ['home', 'programme', 'booths', 'favourites', 'info'];
+  const ROUTES = ['home', 'programme', 'map', 'booths', 'bookings', 'favourites', 'info', 'organiser'];
+  const boothCount = () => VENDORS.filter((v) => !v.tbc).reduce((n, v) => n + (v.multi || 1), 0);
   const state = {
     lang: initialLang(), route: { name: 'home' },
     progCat: 'all', progQ: '', progView: 'timeline', boothCat: 'all', boothQ: '', favTab: 'all',
     favs: loadFavs(), plan: load(PLAN_KEY, null), cardName: load(NAME_KEY, ''),
-    homeBoothCat: 'cafes', mapSel: null, checks: load(CHECK_KEY, []),
-    seats: null, seatsErr: false, bookMsg: null,
+    homeBoothCat: 'drinks', mapSel: null, checks: load(CHECK_KEY, []),
+    seats: null, seatsErr: false, bookMsg: null, cart: load('winterday-cart', []), cartMsg: '', orgMsg: '',
   };
   let progSig = '', progWalkerUpdate = null;
   const cleanups = [];
@@ -242,8 +289,8 @@
     { weekday: 'long', day: 'numeric', month: 'long' }).format(at('00:00'));
   const byTime = (a, b) => toMin(a.start) - toMin(b.start) || toMin(a.end) - toMin(b.end);
 
-  const sorted = [...SESSIONS.filter((s) => s.start).sort(byTime), ...SESSIONS.filter((s) => !s.start)];
-  const timeRange = (s) => (s.start ? `${fmt(s.start)} – ${fmt(s.end)}` : T().tbc);
+  const sorted = [...SESSIONS.filter((s) => s.start).sort(byTime), ...SESSIONS.filter((s) => !s.start && s.allDay), ...SESSIONS.filter((s) => !s.start && !s.allDay)];
+  const timeRange = (s) => (s.start ? `${fmt(s.start)} – ${fmt(s.end)}` : s.allDay ? T().allDay : T().tbc);
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -284,7 +331,10 @@
     toast(on ? T().savedToast : T().removedToast, on && state.route.name !== 'favourites');
     if (state.route.name === 'favourites') renderView();
   }
-  const bookingOn = () => !!EVENT.bookingUrl;
+  // ---- CR3: registration (cart + QR tickets + organiser view) ----
+  const CART_KEY = 'winterday-cart', TICKETS_KEY = 'winterday-tickets', LOCAL_KEY = 'winterday-local-bookings', ORG_KEY = 'winterday-org-key';
+  const sessionById = (id) => SESSIONS.find((x) => x.id === id);
+  const bookable = (s) => !!(s && s.reg && !s.tbc);
   function rawGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function rawSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
   function deviceId() {
@@ -296,91 +346,376 @@
     return id;
   }
   const bookingClosed = (s) => now() >= at(s.start);
-  let seatsReq = null, booking = false;
+  let seatsReq = null, booking = false, seatsAt = 0;
+
+  // Local mode: used until the booking web app answers with version 2 (or when there is no booking URL).
+  const localBookings = () => load(LOCAL_KEY, []);
+  function localState() {
+    const booked = {}, reserve = {};
+    localBookings().forEach((b) => {
+      if (b.status === 'cancelled') return;
+      const m = b.status === 'reserve' ? reserve : booked;
+      m[b.slot] = (m[b.slot] || 0) + 1;
+    });
+    return { v: 2, local: true, booked, reserve };
+  }
+  const isLocal = () => !state.seats || !!state.seats.local;
   function loadSeats() {
-    if (!bookingOn()) return Promise.resolve();
     if (seatsReq) return seatsReq;
-    seatsReq = fetch(`${EVENT.bookingUrl}?device=${encodeURIComponent(deviceId())}`)
+    if (!EVENT.bookingUrl) { state.seats = localState(); seatsAt = Date.now(); renderSeats(); return Promise.resolve(); }
+    seatsReq = fetch(`${EVENT.bookingUrl}?v=2&device=${encodeURIComponent(deviceId())}`)
       .then((r) => r.json())
-      .then((d) => { if (d && d.booked) { state.seats = d; state.seatsErr = false; } else state.seatsErr = !state.seats; })
-      .catch(() => { state.seatsErr = !state.seats; })
+      .then((d) => { state.seats = d && d.v >= 2 ? d : localState(); state.seatsErr = false; seatsAt = Date.now(); syncTickets(); })
+      .catch(() => { state.seatsErr = true; })
       .then(() => { seatsReq = null; renderSeats(); });
     return seatsReq;
   }
-  function bookingCall(body) {
-    return fetch(EVENT.bookingUrl, { method: 'POST', body: JSON.stringify(Object.assign({ device: deviceId() }, body)) })
-      .then((r) => r.json());
+  function seatInfo(s) {
+    const d = state.seats || localState();
+    const n = (d.booked || {})[s.id] || 0, r = (d.reserve || {})[s.id] || 0;
+    return { cap: s.capacity, n, left: Math.max(0, s.capacity - n), rleft: Math.max(0, (s.reserve || 0) - r) };
+  }
+  const myTickets = () => load(TICKETS_KEY, []);
+  const activeTickets = () => myTickets().filter((k) => k.status !== 'cancelled');
+  function saveTickets(list) { store(TICKETS_KEY, list); renderCartCount(); }
+  function syncTickets() {
+    const mine = state.seats && !state.seats.local && state.seats.mine;
+    if (!Array.isArray(mine)) return;
+    const list = myTickets();
+    let changed = false;
+    mine.forEach((m) => {
+      if (!m || !m.code) return;
+      const tk = list.find((x) => x.code === m.code);
+      if (!tk) { list.push({ code: m.code, slot: m.slot, name: m.name || '', status: m.status }); changed = true; }
+      else if (tk.status !== m.status) { tk.status = m.status; changed = true; }
+    });
+    if (changed) saveTickets(list);
   }
   function seatTag(id) {
-    const d = state.seats, s = SESSIONS.find((x) => x.id === id);
-    if (!d || !s || bookingClosed(s)) return ['', ''];
-    if ((d.mine || []).includes(id)) return [T().seatMine, 'mine'];
-    const left = Math.max(0, (d.cap || s.capacity) - ((d.booked || {})[id] || 0));
-    return left ? [T().seatLeft(left), left <= 3 ? 'low' : ''] : [T().seatFull, 'full'];
+    const s = sessionById(id);
+    if (!state.seats || !bookable(s) || bookingClosed(s)) return ['', ''];
+    if (activeTickets().some((k) => k.slot === id)) return [T().seatMine, 'mine'];
+    if (state.cart.includes(id)) return [T().inCart, 'mine'];
+    const { left, rleft } = seatInfo(s);
+    if (left) return [T().seatLeft(left), left <= 3 ? 'low' : ''];
+    return rleft ? [T().reserveLeft(rleft), 'low'] : [T().seatFull, 'full'];
+  }
+
+  // cart
+  function saveCart() { store(CART_KEY, state.cart); renderCartCount(); }
+  const overlaps = (a, b) => a.start && b.start && toMin(a.start) < toMin(b.end) && toMin(b.start) < toMin(a.end);
+  function cartProblem(id, list) {
+    const s = sessionById(id);
+    const others = [...list.filter((x) => x !== id).map(sessionById),
+      ...activeTickets().map((k) => sessionById(k.slot))].filter((o) => o && o.id !== id);
+    if (s.workshop && others.some((o) => o.workshop === s.workshop)) return T().cartSame;
+    const clash = others.find((o) => overlaps(o, s));
+    return clash ? T().cartClash(L(clash.title)) : '';
+  }
+  function addToCart(id) {
+    const s = sessionById(id);
+    if (!bookable(s) || state.cart.includes(id)) return;
+    if (bookingClosed(s)) { toast(T().bookErr.closed); return; }
+    const problem = cartProblem(id, [...state.cart, id]);
+    if (problem) { toast(problem); return; }
+    state.cart.push(id);
+    saveCart();
+    toast(T().cartToast);
+    afterCartChange();
+  }
+  function removeFromCart(id) {
+    state.cart = state.cart.filter((x) => x !== id);
+    saveCart();
+    afterCartChange();
+  }
+  function afterCartChange() {
+    if (sheet.open && sheet.dataset.kind === 'session') refreshSheet();
+    if (state.route.name === 'bookings') renderView();
+    renderSeats();
+  }
+  function renderCartCount() {
+    const n = state.cart.length;
+    $$('.cart-count').forEach((el) => { el.textContent = n; el.hidden = !n; });
+  }
+  function newCode() {
+    const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let c = '';
+    for (let i = 0; i < 6; i++) c += abc[Math.floor(Math.random() * abc.length)];
+    return `WD-${c}`;
+  }
+  function localBook(items, name) {
+    const all = localBookings(), st = localState(), results = [];
+    items.forEach((slot) => {
+      const s = sessionById(slot);
+      if (!bookable(s)) { results.push({ slot, ok: false, error: 'bad' }); return; }
+      if (bookingClosed(s)) { results.push({ slot, ok: false, error: 'closed' }); return; }
+      if (all.some((b) => b.slot === slot && b.device === deviceId() && b.status !== 'cancelled')) { results.push({ slot, ok: false, error: 'mine' }); return; }
+      const n = st.booked[slot] || 0, r = st.reserve[slot] || 0;
+      let status = 'booked';
+      if (n >= s.capacity) {
+        if (r < (s.reserve || 0)) status = 'reserve';
+        else { results.push({ slot, ok: false, error: 'full' }); return; }
+      }
+      const code = newCode();
+      all.push({ slot, name, code, status, device: deviceId(), time: new Date().toISOString(), checkedIn: '' });
+      if (status === 'reserve') st.reserve[slot] = r + 1; else st.booked[slot] = n + 1;
+      results.push({ slot, ok: true, code, status });
+    });
+    store(LOCAL_KEY, all);
+    return { ok: true, local: true, results };
+  }
+  function post(body) {
+    return fetch(EVENT.bookingUrl, { method: 'POST', body: JSON.stringify(Object.assign({ v: 2, device: deviceId() }, body)) })
+      .then((r) => r.json());
+  }
+  function confirmCart(name) {
+    if (booking || !state.cart.length) return;
+    if (state.seatsErr && !isLocal()) { state.cartMsg = T().bookErrNet; renderView(); return; }
+    booking = true;
+    state.cartMsg = '';
+    renderView();
+    const items = [...state.cart];
+    const req = isLocal() ? Promise.resolve(localBook(items, name)) : post({ action: 'book', name, slots: items });
+    req.then((d) => {
+      if (!d || !Array.isArray(d.results)) throw new Error('bad');
+      state.seats = d.local ? localState() : (d.booked ? d : state.seats);
+      const list = myTickets(), errs = [];
+      let okN = 0, reserve = false;
+      d.results.forEach((r) => {
+        const s = sessionById(r.slot);
+        if (r.ok) {
+          list.push({ code: r.code, slot: r.slot, name, status: r.status });
+          okN++;
+          if (r.status === 'reserve') reserve = true;
+          state.cart = state.cart.filter((x) => x !== r.slot);
+          state.favs.add('s:' + r.slot);
+        } else if (s) errs.push(`${L(s.title)}: ${T().bookErr[r.error] || T().bookErrNet}`);
+      });
+      saveTickets(list);
+      saveCart();
+      saveFavs();
+      renderFavCounts();
+      state.cartMsg = [reserve ? T().reserveNote : '', ...errs].filter(Boolean).join(' · ');
+      if (okN) { toast(T().bookedN(okN)); if (navigator.vibrate) navigator.vibrate([12, 40, 12]); }
+    })
+      .catch(() => { state.cartMsg = T().bookErrNet; })
+      .then(() => { booking = false; if (state.route.name === 'bookings') renderView(); });
+  }
+  function cancelTicket(code, btn) {
+    const list = myTickets(), tk = list.find((x) => x.code === code);
+    if (!tk || booking) return;
+    booking = true;
+    if (btn) btn.disabled = true;
+    const req = isLocal()
+      ? Promise.resolve((() => {
+        const all = localBookings();
+        all.forEach((b) => { if (b.code === code) b.status = 'cancelled'; });
+        store(LOCAL_KEY, all);
+        return { ok: true, local: true };
+      })())
+      : post({ action: 'cancel', code });
+    req.then((d) => {
+      if (!d || !d.ok) { toast(T().bookErrNet); return; }
+      tk.status = 'cancelled';
+      saveTickets(list);
+      state.seats = d.local ? localState() : (d.booked ? d : state.seats);
+      toast(T().cancelToast);
+    })
+      .catch(() => toast(T().bookErrNet))
+      .then(() => { booking = false; renderView(); });
+  }
+
+  // QR codes (qrcode-generator library; falls back to the ticket code as text)
+  function qrSVG(text, label = '') {
+    if (typeof qrcode !== 'function') return `<span class="qr-fallback">${esc(label || text)}</span>`;
+    const q = qrcode(0, 'M');
+    q.addData(text);
+    q.make();
+    return q.createSvgTag({ cellSize: 4, margin: 2, scalable: true, alt: label });
+  }
+  const appBase = () => `${location.origin}${location.pathname}`;
+  const ticketUrl = (code) => `${appBase()}#/ticket/${code}`;
+  const statusText = (st, inn) => (inn ? T().ticketIn : { booked: T().ticketOk, reserve: T().ticketReserve, cancelled: T().ticketCancelled }[st] || st);
+
+  function ticketCard(tk) {
+    const t = T(), s = sessionById(tk.slot);
+    if (!s) return '';
+    const off = tk.status === 'cancelled';
+    return `<article class="ticket crystal${off ? ' is-off' : ''}${tk.status === 'reserve' ? ' is-reserve' : ''}">
+      <div class="tk-qr">${off ? icon('i-info', 'icon') : qrSVG(ticketUrl(tk.code), tk.code)}</div>
+      <div class="tk-body">
+        <span class="tk-status">${esc(statusText(tk.status, tk.checkedIn))}</span>
+        <h3><button type="button" class="open" data-open="${s.id}">${esc(L(s.title))}</button></h3>
+        <p class="loc">${icon('i-clock')}${timeRange(s)}</p>
+        <p class="loc">${icon('i-pin')}${esc(L(s.location))}</p>
+        <p class="tk-code"><small>${t.ticketCode}</small><b dir="ltr">${esc(tk.code)}</b>${tk.name ? ` · ${esc(tk.name)}` : ''}</p>
+        ${off ? '' : `<p class="small muted">${t.ticketShow}</p>
+        <div class="tk-actions">${s.place ? `<a class="btn btn-outline" href="#/map" data-mapgo="${s.place}">${icon('i-pin')}${t.ticketMap}</a>` : ''}
+          <button type="button" class="btn btn-outline" data-ticket-cancel="${esc(tk.code)}">${t.ticketCancel}</button></div>`}
+      </div>
+    </article>`;
+  }
+  function viewBookings() {
+    const t = T();
+    const items = state.cart.map(sessionById).filter(Boolean);
+    const tickets = myTickets().slice().reverse();
+    const cartRows = items.map((s) => {
+      const p = cartProblem(s.id, state.cart);
+      const info = seatInfo(s);
+      const seat = state.seats ? (info.left ? t.seatsOf(info.left, info.cap) : (info.rleft ? t.reserveLeft(info.rleft) : t.seatFull)) : '';
+      return `<li class="cart-row${p ? ' has-problem' : ''}">
+        <span class="art-tile sm">${artHTML(s.art, '')}</span>
+        <div><b><button type="button" class="open" data-open="${s.id}">${esc(L(s.title))}</button></b>
+          <small>${icon('i-clock')}${timeRange(s)} · ${icon('i-pin')}${esc(L(s.location))}</small>
+          ${seat ? `<small class="cart-seat">${esc(seat)}</small>` : ''}${p ? `<small class="cart-warn">${esc(p)}</small>` : ''}</div>
+        <button type="button" class="icon-btn" data-cart-remove="${s.id}" aria-label="${t.removeCart}">×</button></li>`;
+    }).join('');
+    const blocked = items.some((s) => cartProblem(s.id, state.cart));
+    const cart = items.length ? `<ul class="cart-list">${cartRows}</ul>
+      <form class="cart-form" data-cart>
+        <label for="cart-name">${t.cartName}</label>
+        <div class="book-row"><input id="cart-name" maxlength="60" autocomplete="name" placeholder="${esc(t.bookNamePh)}" value="${esc(rawGet('wd-name') || '')}" required>
+          <button type="submit" class="btn btn-primary" ${booking || blocked ? 'disabled' : ''}>${booking ? t.bookLoading : t.cartConfirm(items.length)}</button></div>
+        <p class="book-note">${t.cartNote}</p>
+      </form>`
+      : `<div class="empty"><strong>${t.cartEmptyT}</strong><span>${t.cartEmptyD}</span><a class="btn btn-primary" href="#/programme">${t.browseProg}</a></div>`;
+    return `${pageBand(t.bookingsTitle, t.bookingsLead)}<div class="wrap page bookings">
+      ${isLocal() && state.seats ? `<p class="note local-note">${icon('i-info')}${t.localMode}</p>` : ''}
+      <section class="cart-box crystal"><h2 class="sub-head">${icon('i-bag')}${t.cartTitle}</h2>${cart}
+        ${state.cartMsg ? `<p class="book-msg" role="alert">${esc(state.cartMsg)}</p>` : ''}</section>
+      <h2 class="sub-head">${icon('i-card')}${t.ticketsTitle}</h2>
+      ${tickets.length ? `<div class="ticket-list">${tickets.map(ticketCard).join('')}</div>` : `<p class="muted">${t.ticketsEmpty}</p>`}
+    </div>`;
+  }
+
+  // ticket page (opened by scanning the QR code)
+  function viewTicket(code) {
+    const t = T();
+    setTimeout(() => loadTicket(code), 0);
+    return `${pageBand(t.ticketTitle)}<div class="wrap page"><div id="ticket-view" class="ticket-view crystal"><p class="muted">${t.bookLoading}</p></div></div>`;
+  }
+  function loadTicket(code) {
+    const box = $('#ticket-view');
+    if (!box) return;
+    const show = (tk) => {
+      const t = T(), s = tk && sessionById(tk.slot), key = rawGet(ORG_KEY);
+      if (!tk || !s) { box.innerHTML = `<p>${t.ticketUnknown}</p>`; return; }
+      box.innerHTML = `<span class="tk-status big">${esc(statusText(tk.status, tk.checkedIn))}</span>
+        <h2>${esc(L(s.title))}</h2><p class="loc">${icon('i-clock')}${timeRange(s)} · ${icon('i-pin')}${esc(L(s.location))}</p>
+        <p class="tk-code"><small>${t.ticketCode}</small><b dir="ltr">${esc(tk.code)}</b>${tk.name ? ` · ${esc(tk.name)}` : ''}</p>
+        ${key && tk.status !== 'cancelled' && !tk.checkedIn ? `<button type="button" class="btn btn-primary" data-checkin="${esc(tk.code)}">${icon('i-check')}${t.ticketCheckIn}</button>` : ''}`;
+    };
+    const local = localBookings().find((b) => b.code === code);
+    if (!EVENT.bookingUrl || (state.seats && state.seats.local)) { show(local); return; }
+    fetch(`${EVENT.bookingUrl}?v=2&ticket=${encodeURIComponent(code)}`).then((r) => r.json())
+      .then((d) => show(d && d.v >= 2 ? d.ticket : local))
+      .catch(() => show(local));
+  }
+
+  // organiser view
+  let orgData = null, orgQ = '';
+  function viewOrganiser() {
+    const t = T(), key = rawGet(ORG_KEY);
+    if (!key) {
+      return `${pageBand(t.orgTitle, t.orgLead)}<div class="wrap page"><form class="org-login crystal" data-orgkey>
+        <label for="org-key">${t.orgKey}</label><div class="book-row"><input id="org-key" autocomplete="off" placeholder="${t.orgKeyPh}" required>
+        <button type="submit" class="btn btn-primary">${t.orgEnter}</button></div>
+        ${state.orgMsg ? `<p class="book-msg" role="alert">${esc(state.orgMsg)}</p>` : ''}</form></div>`;
+    }
+    setTimeout(loadOrganiser, 0);
+    return `${pageBand(t.orgTitle, t.orgLead)}<div class="wrap page org">
+      <form class="org-check crystal" data-orgcheck><label for="org-code">${t.orgCheck}</label>
+        <div class="book-row"><input id="org-code" dir="ltr" autocomplete="off" placeholder="${t.orgCheckPh}" required>
+        <button type="submit" class="btn btn-primary">${icon('i-check')}${t.orgCheck}</button></div>
+        ${state.orgMsg ? `<p class="book-msg" role="status">${esc(state.orgMsg)}</p>` : ''}</form>
+      <div class="org-tools"><button type="button" class="btn btn-outline" data-org-refresh>${t.orgRefresh}</button>
+        <button type="button" class="btn btn-outline" data-org-logout>${t.orgLogout}</button></div>
+      <div id="org-body"><p class="muted">${t.bookLoading}</p></div>
+    </div>`;
+  }
+  function loadOrganiser() {
+    const key = rawGet(ORG_KEY);
+    if (!$('#org-body')) return;
+    const done = (d) => { orgData = d; renderOrganiser(); };
+    if (!EVENT.bookingUrl || (state.seats && state.seats.local)) { done({ ok: true, local: true, rows: localBookings() }); return; }
+    fetch(`${EVENT.bookingUrl}?v=2&admin=${encodeURIComponent(key)}`).then((r) => r.json())
+      .then((d) => {
+        if (d && d.v >= 2 && d.ok) done(d);
+        else if (d && d.v >= 2) { try { localStorage.removeItem(ORG_KEY); } catch (e) { } state.orgMsg = T().orgBad; renderView(); }
+        else done({ ok: true, local: true, rows: localBookings() });
+      })
+      .catch(() => { $('#org-body').innerHTML = `<p class="book-msg">${T().bookErrNet}</p>`; });
+  }
+  function renderOrganiser() {
+    const box = $('#org-body');
+    if (!box || !orgData) return;
+    const t = T(), rows = orgData.rows || [];
+    const live = rows.filter((r) => r.status !== 'cancelled');
+    const summary = SESSIONS.filter(bookable).map((s) => {
+      const mine = live.filter((r) => r.slot === s.id);
+      const b = mine.filter((r) => r.status === 'booked').length, rs = mine.filter((r) => r.status === 'reserve').length;
+      const inn = mine.filter((r) => r.checkedIn).length;
+      return `<tr><td>${esc(L(s.title))}</td><td>${fmt(s.start)}</td><td><b>${b}</b>/${s.capacity}</td><td>${s.reserve ? `${rs}/${s.reserve}` : '–'}</td><td>${inn}</td></tr>`;
+    }).join('');
+    const q = norm(orgQ.trim());
+    const list = live.filter((r) => !q || norm(`${r.name} ${r.code}`).includes(q))
+      .map((r) => { const s = sessionById(r.slot); return s ? `<li><b dir="ltr">${esc(r.code)}</b> · ${esc(r.name || '')}<small>${esc(L(s.title))} · ${fmt(s.start)} · ${esc(statusText(r.status, r.checkedIn))}</small></li>` : ''; }).join('');
+    box.innerHTML = `${orgData.local ? `<p class="note local-note">${icon('i-info')}${t.localMode}</p>` : ''}
+      <div class="prog-table-wrap"><table class="prog-table org-table"><thead><tr>${t.orgCol.map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${summary}</tbody></table></div>
+      <h2 class="sub-head">${t.orgList} (${live.length})</h2>
+      <label class="search">${icon('i-search')}<input type="search" id="org-search" value="${esc(orgQ)}" placeholder="${t.orgSearch}" autocomplete="off"></label>
+      <ul class="org-list">${list}</ul>`;
+  }
+  function checkIn(code) {
+    code = String(code || '').trim().toUpperCase();
+    const m = code.match(/WD-[A-Z0-9]{6}/);
+    if (m) code = m[0];
+    const t = T(), key = rawGet(ORG_KEY);
+    const finish = (msg) => { state.orgMsg = msg; if (state.route.name === 'organiser') renderView(); else { toast(msg); loadTicket(code); } };
+    if (!EVENT.bookingUrl || isLocal()) {
+      const all = localBookings(), b = all.find((x) => x.code === code && x.status !== 'cancelled');
+      if (!b) { finish(t.orgNotFound); return; }
+      if (b.checkedIn) { finish(t.orgAlready); return; }
+      b.checkedIn = new Date().toISOString();
+      store(LOCAL_KEY, all);
+      finish(t.orgChecked(`${code} · ${b.name}`));
+      return;
+    }
+    post({ action: 'checkin', key, code })
+      .then((d) => finish(d && d.ok ? t.orgChecked(`${code} · ${d.name || ''}`) : (d && d.error === 'already' ? t.orgAlready : d && d.error === 'key' ? t.orgBad : t.orgNotFound)))
+      .catch(() => finish(t.bookErrNet));
   }
   function bookBox(s) {
-    const t = T(), d = state.seats;
-    const msg = state.bookMsg && state.bookMsg.slot === s.id ? `<p class="book-msg" role="alert">${esc(state.bookMsg.text)}</p>` : '';
-    if (!d) {
-      return `<div class="book-box" id="book-box"><div class="book-head"><b>${t.bookTitle}</b></div>
-        <p class="book-line">${state.seatsErr ? t.bookErrNet : t.bookLoading}</p>
-        ${state.seatsErr ? `<button type="button" class="btn btn-outline" data-book-retry>${t.bookRetry}</button>` : ''}</div>`;
-    }
-    const cap = d.cap || s.capacity, n = (d.booked || {})[s.id] || 0, left = Math.max(0, cap - n);
-    const mine = (d.mine || []).includes(s.id);
+    const t = T();
+    if (!bookable(s)) return '';
+    const mine = activeTickets().find((k) => k.slot === s.id);
+    const inCart = state.cart.includes(s.id);
+    const info = seatInfo(s);
+    const head = state.seats
+      ? `<span>${info.left ? t.seatsOf(info.left, info.cap) : (info.rleft ? t.reserveLeft(info.rleft) : t.seatFull)}</span>`
+      : `<span>${state.seatsErr ? t.bookErrNet : t.bookLoading}</span>`;
     let body;
-    if (mine) body = `<p class="book-ok">${icon('i-check')}${t.bookedMine}</p><button type="button" class="btn btn-outline" data-book-cancel="${s.id}">${t.bookCancel}</button>`;
-    else if (bookingClosed(s)) body = `<p class="book-line">${t.bookClosed}</p>`;
-    else if (!left) body = `<p class="book-line">${t.bookFull}</p>`;
-    else {
-      body = `<form class="book-form" data-book="${s.id}"><label for="book-name">${t.bookNameLabel}</label>
-        <div class="book-row"><input id="book-name" maxlength="60" autocomplete="name" placeholder="${esc(t.bookNamePh)}" value="${esc(rawGet('wd-name') || '')}">
-        <button type="submit" class="btn btn-primary">${t.bookBtn}</button></div><p class="book-note">${t.bookNote}</p></form>`;
+    if (mine) {
+      body = `<p class="book-ok">${icon('i-check')}${mine.status === 'reserve' ? t.ticketReserve : t.bookedMine}</p>
+        <a class="btn btn-outline" href="#/bookings">${icon('i-card')}${t.goCart}</a>`;
+    } else if (bookingClosed(s)) body = `<p class="book-line">${t.bookClosed}</p>`;
+    else if (state.seats && !info.left && !info.rleft) body = `<p class="book-line">${t.bookFull}</p>`;
+    else if (inCart) {
+      body = `<p class="book-ok">${icon('i-check')}${t.inCart}</p><div class="book-row2">
+        <a class="btn btn-primary" href="#/bookings">${icon('i-bag')}${t.goCart}</a>
+        <button type="button" class="btn btn-outline" data-cart-remove="${s.id}">${t.removeCart}</button></div>`;
+    } else {
+      const p = cartProblem(s.id, [...state.cart, s.id]);
+      body = `<button type="button" class="btn btn-primary" data-cart-add="${s.id}" ${p ? 'disabled' : ''}>${icon('i-bag')}${t.addCart}</button>
+        ${p ? `<p class="book-msg">${esc(p)}</p>` : ''}<p class="book-note">${!info.left && info.rleft ? t.reserveNoteBefore : t.cartHint}</p>`;
     }
-    return `<div class="book-box${mine ? ' is-mine' : ''}" id="book-box"><div class="book-head"><b>${t.bookTitle}</b><span>${t.seatsLeft(left, cap)}</span></div>
-      <div class="book-bar" aria-hidden="true"><span style="width:${Math.min(100, (n / cap) * 100)}%"></span></div>${body}${msg}</div>`;
+    const bar = state.seats ? `<div class="book-bar" aria-hidden="true"><span style="width:${Math.min(100, (info.n / info.cap) * 100)}%"></span></div>` : '';
+    return `<div class="book-box${mine || inCart ? ' is-mine' : ''}" id="book-box"><div class="book-head"><b>${t.bookTitle}</b>${head}</div>${bar}${body}</div>`;
   }
   function renderSeats() {
     $$('[data-seat]').forEach((el) => { const [txt, cls] = seatTag(el.dataset.seat); el.textContent = txt; el.className = `seat-tag ${cls}`; });
     const box = $('#book-box');
-    if (!box || !sheet.open || sheet.dataset.kind !== 'session' || document.activeElement === $('#book-name')) return;
-    const typed = $('#book-name') ? $('#book-name').value : null;
-    box.outerHTML = bookBox(SESSIONS.find((x) => x.id === sheet.dataset.id));
-    if (typed !== null && $('#book-name')) $('#book-name').value = typed;
-  }
-  function bookDone(d, slot, okText) {
-    if (d && d.booked) state.seats = { cap: d.cap, booked: d.booked, mine: d.mine || [] };
-    if (d && d.ok) { state.bookMsg = null; return okText; }
-    const errs = T().bookErr;
-    state.bookMsg = { slot, text: (d && errs[d.error]) || T().bookErrNet };
-    return '';
-  }
-  function book(slot, name, form) {
-    if (booking) return;
-    booking = true;
-    const btn = $('button[type="submit"]', form);
-    if (btn) btn.disabled = true;
-    bookingCall({ action: 'book', slot, name })
-      .then((d) => {
-        const msg = bookDone(d, slot, T().bookedToast);
-        if (msg) {
-          const key = 's:' + slot;
-          if (!state.favs.has(key)) { state.favs.add(key); saveFavs(); syncHearts(key); renderFavCounts(); }
-          toast(msg, state.route.name !== 'favourites');
-          if (navigator.vibrate) navigator.vibrate([12, 40, 12]);
-        }
-      })
-      .catch(() => { state.bookMsg = { slot, text: T().bookErrNet }; })
-      .then(() => { booking = false; if ($('#book-name') && $('#book-name') === document.activeElement) $('#book-name').blur(); renderSeats(); });
-  }
-  function cancelBooking(slot, btn) {
-    if (booking) return;
-    booking = true;
-    btn.disabled = true;
-    bookingCall({ action: 'cancel', slot })
-      .then((d) => { const msg = bookDone(d, slot, T().cancelToast); if (msg) toast(msg); })
-      .catch(() => { state.bookMsg = { slot, text: T().bookErrNet }; })
-      .then(() => { booking = false; renderSeats(); });
+    if (box && sheet.open && sheet.dataset.kind === 'session') box.outerHTML = bookBox(sessionById(sheet.dataset.id));
   }
 
   function renderFavCounts() {
@@ -431,6 +766,7 @@
     if (name === 'product' && VENDOR_BY_ID[a] && VENDOR_BY_ID[a].products.some((p) => p.id === b)) {
       return { name: 'booth', id: a, sheet: ['product', `${a}/${b}`] };
     }
+    if (name === 'ticket' && /^WD-[A-Z0-9]{6}$/.test(a || '')) return { name: 'ticket', id: a };
     return { name: ROUTES.includes(name) ? name : 'home' };
   }
   function onRoute() {
@@ -455,7 +791,8 @@
     cleanups.splice(0).forEach((fn) => fn());
     const view = $('#view');
     view.innerHTML = { home: viewHome, programme: viewProgramme, booths: viewBooths,
-      booth: () => viewBooth(r.id), favourites: viewFavourites, info: viewInfo }[r.name]();
+      booth: () => viewBooth(r.id), favourites: viewFavourites, info: viewInfo,
+      map: viewMap, bookings: viewBookings, organiser: viewOrganiser, ticket: () => viewTicket(r.id) }[r.name]();
     startSnow($('.snow-canvas', view));
     if (r.name === 'home') {
       setupHeroVideo($('.hero-video', view));
@@ -463,11 +800,14 @@
       startWalker($('#day-track', view));
     }
     if (r.name === 'programme') { progSig = ''; renderProgList(); setupProgWalker(); }
-    if (r.name === 'home' && state.mapSel) selectMap(state.mapSel[0], state.mapSel[1], false);
+    if ((r.name === 'home' || r.name === 'map') && state.mapSel) selectMap(state.mapSel[0], state.mapSel[1], false);
     watchHero();
     if (r.name === 'booths') renderBoothList();
     setupReveal(view);
-    if (bookingOn() && $('[data-seat]', view)) { renderSeats(); loadSeats(); }
+    if ($('[data-seat]', view) || r.name === 'bookings') {
+      renderSeats();
+      if (!state.seats || Date.now() - seatsAt > 20000) loadSeats().then(() => { if (state.route.name === 'bookings' && !booking) renderView(); });
+    }
   }
 
   function productCard(v, p, cls = '') {
@@ -489,8 +829,6 @@
     return `<svg class="snowman ${cls}" viewBox="0 0 120 160" aria-hidden="true">${snowmanBody()}</svg>`;
   }
 
-  const WS_SCENE = { w1: 'mug', w2: 'keychain', w3: 'grad', w4: 'tote' };
-  const CAT_SCENE = { cafes: 'cocoa', home: 'honey', accessories: 'earrings', clothing: 'scarf' };
   const SCENES = {
     mug: {
       arm: 'M81 72 L102 88 M96 83 L101 77',
@@ -588,14 +926,14 @@
   function viewHome() {
     const t = T();
     const workshops = WORKSHOPS.map((w, i) => `<article class="ws-card tilt reveal">
-        <div class="art-tile">${artHTML(w.art, L(w.title), w.photo)}<span class="ws-num">0${i + 1}</span>${sceneTag(WS_SCENE[w.id])}</div>
+        <div class="art-tile">${artHTML(w.art, L(w.title), w.photo)}<span class="ws-num">0${i + 1}</span></div>
         <div class="ws-body">
           <h3><button type="button" class="open" data-open="${w.id}-1">${esc(L(w.title))}</button></h3>
           <p class="ws-desc">${esc(L(w.description))}</p>
-          <p class="ws-take">${icon('i-gift')}<span>${t.wsTake}</span><b>${esc(L(w.takeaway))}</b></p>
-          <p class="ws-meta"><span>${icon('i-clock')}${t.wsMins}</span><span>${icon('i-pin')}${esc(L(w.location))}</span><span>${icon('i-users')}${EVENT.workshopSeats}</span></p>
+          <p class="ws-take">${icon('i-gift')}<span>${t.wsPrice}</span><b>${esc(L(w.price))}</b></p>
+          <p class="ws-meta"><span>${icon('i-clock')}${t.wsMins}</span><span>${icon('i-pin')}${esc(L(w.location))}</span><span>${icon('i-users')}${w.capacity}</span></p>
           <div class="ws-slots">${WORKSHOP_SLOTS.map(([a], k) => `<button type="button" class="ws-slot" data-open="${w.id}-${k + 1}">
-            <small>${t.slotShort(k + 1)}</small><b>${fmt(a)}</b>${bookingOn() ? `<em class="seat-tag" data-seat="${w.id}-${k + 1}"></em>` : ''}</button>`).join('')}</div>
+            <small>${t.slotShort(k + 1)}</small><b>${fmt(a)}</b><em class="seat-tag" data-seat="${w.id}-${k + 1}"></em></button>`).join('')}</div>
         </div>
       </article>`).join('');
     const steps = t.wsSteps.map(([a, b], i) => `<li><span class="st-n">${i + 1}</span><span><b>${a}</b><small>${b}</small></span></li>`).join('');
@@ -613,6 +951,7 @@
         <div class="moon" aria-hidden="true"></div>
         <canvas class="snow-canvas" aria-hidden="true"></canvas>
         <div class="hero-inner">
+          <img class="hero-logo" src="media/logo.jpg" alt="The Winter Day – 3 December" width="140" height="140">
           <p class="hero-pill">${t.kicker}</p>
           <h1 class="hero-title" dir="ltr">The Winter Day</h1>
           <p class="hero-sub">${t.tagline}</p>
@@ -633,7 +972,7 @@
 
       <section class="sec sec-snow first" id="workshops">
         <div class="wrap">
-          ${secHead('01', t.secWsK, t.secWsT, t.secWsS(WORKSHOPS.length, EVENT.workshopSeats))}
+          ${secHead('01', t.secWsK, t.secWsT, t.secWsS(WORKSHOPS.length, TBC_WORKSHOPS.length))}
           <ol class="ws-steps reveal">${steps}</ol>
           <div class="ws-grid">${workshops}</div>
         </div>
@@ -649,7 +988,7 @@
 
       <section class="sec sec-snow">
         <div class="wrap">
-          ${secHead('03', t.secBoothsK, t.secBoothsT, t.boothsLead(VENDORS.length, EVENT.vendorsTarget))}
+          ${secHead('03', t.secBoothsK, t.secBoothsT, t.boothsLead(boothCount()))}
           <div class="booth-tabs reveal" role="tablist" aria-label="${t.boothTabsAria}">${tabs}</div>
           <div class="booth-panel reveal" id="booth-panel">${boothPanel(state.homeBoothCat)}</div>
           <div class="block-head reveal"><h3>${icon('flake')}${t.featuredTitle}</h3><a class="link" href="#/booths" data-goto-bcat="all">${t.seeAll}</a></div>
@@ -660,13 +999,7 @@
       <section class="sec sec-night" id="map">
         <div class="wrap">
           ${secHead('04', t.mapK, t.mapT, t.mapS)}
-          <div class="map-wrap reveal">
-            <div class="map-box crystal">${venueMap()}
-              <div class="map-legend">${Object.values(BOOTH_CATEGORIES).map((c) => `<span><i style="--dot:${c.color}"></i>${esc(L(c.label))}</span>`).join('')}</div>
-            </div>
-            <div class="map-info crystal" id="map-info" aria-live="polite">${mapInfo(state.mapSel)}</div>
-          </div>
-          <p class="map-note reveal">${icon('i-info')}${t.mapNote}</p>
+          ${mapBlock()}
         </div>
       </section>
 
@@ -675,7 +1008,7 @@
           ${secHead('05', t.secYouK, t.secYouT)}
           <div class="exp-grid">
             <article class="exp-card reveal">
-              <div class="exp-art exp-quiz">${QUIZ.questions[0].options.map((o) => `<img src="${o.photo}" alt="" loading="lazy">`).join('')}
+              <div class="exp-art exp-quiz">${QUIZ.questions[0].options.map((o) => `<span class="exp-q">${artHTML(o.art, '')}</span>`).join('')}
                 <span class="exp-badge">${icon('i-spark')}</span></div>
               <div class="exp-body"><h3>${t.tileQuizT}</h3><p>${t.tileQuizD}</p>
                 <button type="button" class="btn btn-dark" data-quiz>${icon('i-spark')}${t.ctaQuiz}</button></div>
@@ -703,64 +1036,88 @@
       </section>`;
   }
 
-  const boothNum = (v) => Number((v.location.en.match(/\d+/) || [0])[0]);
+  // ---- CR1 + CR3: map drawn from the real college floor plan, with markers linked to the programme ----
+  const PLACE_BY_ID = Object.fromEntries(PLACES.map((p) => [p.id, p]));
+  const insideP = (p, [x, y]) => x >= p.x && x <= p.x + p.w && y >= p.y && y <= p.y + p.h;
+  const placeOfSpot = (pt) => PLACES.filter((p) => insideP(p, pt)).sort((a, b) => a.w * a.h - b.w * b.h)[0];
+  const centerOf = (p) => [p.x + p.w / 2, p.y + p.h / 2];
+  const vendorNum = (v) => VENDORS.indexOf(v) + 1;
+  const vendorsAt = (pid) => VENDORS.filter((v) => v.spots.some((pt) => { const p = placeOfSpot(pt); return p && (p.id === pid || insideP(PLACE_BY_ID[pid], pt)); }));
+  const sessionsAt = (pid) => sorted.filter((s) => s.place === pid);
   function boothPanel(cat) {
     const t = T(), c = BOOTH_CATEGORIES[cat];
     const vs = VENDORS.filter((v) => v.category === cat);
     return `<a class="bp-intro" href="#/booths" data-goto-bcat="${cat}">
-        <span class="art-tile">${artHTML(c.art, '', c.photo)}</span>${sceneTag(CAT_SCENE[cat], 'bp-sm')}
+        <span class="art-tile">${artHTML(c.art, '')}</span>
         <span class="bp-over"><small>${t.vendorsIn(vs.length)}</small><strong>${esc(L(c.label))}</strong>
           <span class="bp-all">${t.allInCat(L(c.label))}${icon('i-arrow')}</span></span>
       </a>
       <div class="bp-list">${vs.map((v) => `<a class="bp-row" href="#/booth/${v.id}">
         <span class="art-tile sm">${artHTML(v.art, '', v.photo)}</span>
         <span class="bp-text"><b>${esc(L(v.name))}</b><small>${esc(L(v.tagline))}</small>
-          <em>${icon('i-pin')}${t.boothNo(boothNum(v))} · ${t.productsCount(v.products.length)}</em></span>
+          <em>${icon('i-pin')}${esc(L(v.location))}</em></span>
         <span class="bp-go">${icon('i-arrow')}</span></a>`).join('')}</div>`;
   }
-
-  const ROOMS = WORKSHOPS.map((w, i) => ({ id: `room${i + 1}`, x: 10, y: 80 + i * 74, w: 100, h: 66, workshop: w.id, n: i + 1 }));
-  const zoneById = (id) => MAP_ZONES.find((z) => z.id === id) || ROOMS.find((r) => r.id === id);
-  function pinSpots() {
-
-    const spots = {};
-    MAP_ZONES.filter((z) => z.booths).forEach((z) => {
-      const cols = z.booths.length > 3 ? 3 : z.booths.length, rows = Math.ceil(z.booths.length / cols);
-      z.booths.forEach((n, i) => {
-        const c = i % cols, r = Math.floor(i / cols);
-        spots[n] = [z.x + z.w * (c + .5) / cols, rows > 1 ? z.y + 34 + (z.h - 44) * (r + .5) / rows : z.y + z.h - 17];
-      });
-    });
-    return spots;
+  function placeShape(p) {
+    if (p.shape === 'circle') return `<ellipse cx="${p.x + p.w / 2}" cy="${p.y + p.h / 2}" rx="${p.w / 2}" ry="${p.h / 2}"/>`;
+    if (p.shape === 'oct') {
+      const c = Math.min(p.w, p.h) * .22, { x, y, w, h } = p;
+      return `<path d="M${x + c} ${y}H${x + w - c}L${x + w} ${y + c}V${y + h - c}L${x + w - c} ${y + h}H${x + c}L${x} ${y + h - c}V${y + c}Z"/>`;
+    }
+    return `<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="${p.kind === 'booth' ? 6 : 12}"/>`;
   }
   function venueMap() {
-    const t = T(), spots = pinSpots();
-    const zone = (z, label, cls = '') => `<g class="mz ${cls}" data-zone="${z.id}" role="button" tabindex="0" aria-label="${esc(label)}">
-      <rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="14"/>
-      <text x="${z.x + z.w / 2}" y="${z.booths ? z.y + (z.booths.length > 3 ? 20 : 15) : z.y + z.h / 2 + 4}">${esc(label)}</text></g>`;
-    const zones = MAP_ZONES.map((z) => zone(z, L(z.label), z.gate ? 'gate' : z.booths ? 'booths' : 'place')).join('')
-      + ROOMS.map((r) => zone(r, t.mapRoom(r.n), 'room')).join('');
-    const pins = VENDORS.map((v) => {
-      const [x, y] = spots[boothNum(v)] || [0, 0];
-      return `<g class="mp" data-pin="${v.id}" role="button" tabindex="0" aria-label="${esc(L(v.name))}" transform="translate(${x} ${y})" style="--c:${BOOTH_CATEGORIES[v.category].color}">
-        <circle r="13"/><text y="4.5">${boothNum(v)}</text></g>`;
+    const t = T(), vb = MAP_VIEW;
+    const zones = PLACES.map((p) => {
+      const [cx, cy] = centerOf(p), label = L(p.label);
+      const tall = p.h > p.w * 2.2, hasPin = sessionsAt(p.id).length > 0;
+      // label position: rotated in tall halls, under small rooms that carry a programme marker, at the top of big ones
+      let tx = cx, ty = cy + 10, rot = '';
+      if (tall) { ty = p.y + p.h * .4; rot = ` transform="rotate(-90 ${cx} ${ty})"`; ty += 8; }
+      else if (hasPin && p.kind === 'outside') tx = cx + 40;
+      else if (hasPin && p.h < 100) ty = p.y + p.h + 30;
+      else if (hasPin) ty = p.y + 40;
+      if (p.ly) ty = p.ly;
+      const showText = p.kind !== 'booth' && p.kind !== 'cafes';
+      return `<g class="mz k-${p.kind}" data-zone="${p.id}" role="button" tabindex="0" aria-label="${esc(label)}">${placeShape(p)}
+        ${showText ? `<text x="${tx}" y="${ty}"${rot}>${esc(label)}</text>` : ''}</g>`;
     }).join('');
-
-    const empty = Object.keys(spots).filter((n) => !VENDORS.some((v) => boothNum(v) === Number(n)))
-      .map((n) => `<g class="mp empty" transform="translate(${spots[n][0]} ${spots[n][1]})"><circle r="10"/></g>`).join('');
-    const flakes = [[60, 40], [200, 36], [340, 44], [395, 300], [6, 300]].map(([x, y]) => `<use href="#flake" x="${x - 6}" y="${y - 6}" width="12" height="12" class="mflake"/>`).join('');
-    return `<svg class="venue" viewBox="0 0 400 470" role="group" aria-label="${t.mapK}">${zones}${flakes}${empty}${pins}
-      <g class="you" transform="translate(166 447)"><circle r="5"/><circle r="5" class="you-ring"/></g>
-      <g class="map-walker" id="map-walker" style="transform: translate(238px, 458px)"><svg class="snowman mini waving" x="-16" y="-43" width="32" height="43" viewBox="0 0 120 160">${snowmanBody()}</svg></g></svg>`;
+    const sessionPins = PLACES.filter((p) => sessionsAt(p.id).length).map((p) => {
+      const [cx] = centerOf(p), cy = p.kind === 'outside' ? p.y + p.h / 2 + 2 : centerOf(p)[1] + (p.h > 90 ? 22 : 0);
+      const n = sessionsAt(p.id).length, x = p.kind === 'outside' ? p.x + 40 : cx;
+      return `<g class="msp" data-zone="${p.id}" role="button" tabindex="0" aria-label="${esc(L(p.label))}" transform="translate(${x} ${cy})">
+        <rect x="-27" y="-27" width="54" height="54" rx="16"/><use href="#i-calendar" x="-16" y="-16" width="32" height="32"/>${n > 1 ? `<circle cx="26" cy="-26" r="15"/><text x="26" y="-20">${n}</text>` : ''}</g>`;
+    }).join('');
+    const pins = VENDORS.flatMap((v) => v.spots.map(([x, y]) => `<g class="mp${v.tbc ? ' is-tbc' : ''}" data-pin="${v.id}" role="button" tabindex="0" aria-label="${esc(L(v.name))}" transform="translate(${x} ${y})" style="--c:${BOOTH_CATEGORIES[v.category].color}">
+        <circle r="24"/><text y="9">${vendorNum(v)}</text></g>`)).join('');
+    return `<svg class="venue" viewBox="${vb.x} ${vb.y} ${vb.w} ${vb.h}" role="group" aria-label="${t.mapK}">
+      <rect class="m-border" x="0" y="0" width="1297" height="1120" rx="18"/>${zones}${sessionPins}${pins}
+      <g class="map-walker" id="map-walker" style="transform: translate(800px, 1112px)"><svg class="snowman mini waving" x="-50" y="-134" width="100" height="134" viewBox="0 0 120 160">${snowmanBody()}</svg></g></svg>`;
+  }
+  function mapLegend() {
+    const t = T();
+    return `<div class="map-legend">${Object.values(BOOTH_CATEGORIES).map((c) => `<span><i style="--dot:${c.color}"></i>${esc(L(c.label))}</span>`).join('')}
+      <span><i class="lg-prog"></i>${t.navProgramme}</span></div>`;
+  }
+  function mapBlock() {
+    const t = T();
+    return `<div class="map-wrap reveal">
+        <div class="map-box crystal">${venueMap()}${mapLegend()}</div>
+        <div class="map-info crystal" id="map-info" aria-live="polite">${mapInfo(state.mapSel)}</div>
+      </div>
+      <p class="map-note reveal">${icon('i-info')}<span>${t.mapNote} <a href="media/map/floor-plan.jpg" target="_blank" rel="noopener">${t.mapPlanLink}</a></span></p>`;
   }
   function mapInfo(sel) {
     const t = T();
-    const sessionRow = (s) => `<button type="button" class="mi-row" data-open="${s.id}"><span class="mi-time">${s.start ? fmt(s.start) : t.tbc}</span>
+    const sessionRow = (s) => `<button type="button" class="mi-row" data-open="${s.id}"><span class="mi-time">${s.start ? fmt(s.start) : s.allDay ? t.allDay : t.tbc}</span>
       <span>${esc(L(s.title))}</span>${icon('i-arrow')}</button>`;
+    const vendorRow = (v) => `<button type="button" class="mi-row" data-pin="${v.id}"><span class="mi-num" style="--c:${BOOTH_CATEGORIES[v.category].color}">${vendorNum(v)}</span>
+      <span>${esc(L(v.name))}</span>${icon('i-arrow')}</button>`;
     if (!sel) {
+      const picks = ['theatre', 'ghaim', 'hsart', 'pottery', 'bayyin', 'mirror', 'outside', 'entrance2', 'central', 'corridor'];
       return `<p class="eyebrow">${icon('i-pin')}${t.mapStartT}</p><p class="mi-text">${esc(L(EVENT.help))}</p>
-        <p class="mi-pick">${t.mapPick}</p><div class="mi-chips">${[...MAP_ZONES.filter((z) => !z.gate), ...ROOMS.slice(0, 1)].map((z) =>
-          `<button type="button" class="chip" data-zone="${z.id}">${esc(z.label ? L(z.label) : t.mapRoom(z.n))}</button>`).join('')}</div>`;
+        <p class="mi-pick">${t.mapPick}</p><div class="mi-chips">${picks.map((id) =>
+          `<button type="button" class="chip" data-zone="${id}">${esc(L(PLACE_BY_ID[id].label))}</button>`).join('')}</div>`;
     }
     const [kind, id] = sel;
     if (kind === 'pin') {
@@ -770,23 +1127,14 @@
           <p class="mi-text">${esc(L(v.tagline))}</p><p class="loc">${icon('i-pin')}${esc(L(v.location))}</p></div></div>
         <div class="mi-actions"><a class="btn btn-primary" href="#/booth/${v.id}">${icon('i-bag')}${t.openBooth}</a>${heart('v:' + v.id, name)}</div>`;
     }
-    const z = zoneById(id);
-    if (z.workshop) {
-      const w = WORKSHOPS.find((x) => x.id === z.workshop);
-      return `<p class="eyebrow">${icon('i-pin')}${esc(L(w.location))}</p>
-        <div class="mi-booth"><span class="art-tile">${artHTML(w.art, '', w.photo)}</span>
-        <div><h3>${esc(L(w.title))}</h3><p class="mi-text">${esc(L(w.description))}</p></div></div>
-        <div class="mi-list">${SESSIONS.filter((s) => s.workshop === w.id).map(sessionRow).join('')}</div>`;
-    }
-    if (z.booths) {
-      const vs = VENDORS.filter((v) => z.booths.includes(boothNum(v)));
-      return `<p class="eyebrow">${icon('i-pin')}${esc(L(z.label))}</p><p class="mi-sub">${t.mapBoothsHere}</p>
-        <div class="mi-list">${vs.map((v) => `<button type="button" class="mi-row" data-pin="${v.id}"><span class="mi-num" style="--c:${BOOTH_CATEGORIES[v.category].color}">${boothNum(v)}</span>
-          <span>${esc(L(v.name))}</span>${icon('i-arrow')}</button>`).join('')}</div>`;
-    }
-    if (z.gate) return `<p class="eyebrow">${icon('i-pin')}${esc(L(z.label))}</p><p class="mi-text">${esc(L(EVENT.help))}</p>`;
-    return `<p class="eyebrow">${icon('i-pin')}${esc(L(z.label))}</p><p class="mi-sub">${t.mapHere}</p>
-      <div class="mi-list">${z.sessions.map((sid) => sessionRow(SESSIONS.find((s) => s.id === sid))).join('')}</div>`;
+    const p = PLACE_BY_ID[id];
+    if (!p) return '';
+    const ss = sessionsAt(p.id), vs = vendorsAt(p.id);
+    return `<p class="eyebrow">${icon('i-pin')}${esc(L(p.label))}</p>
+      ${p.kind === 'outside' ? `<p class="mi-text small">${t.outsideNote}</p>` : ''}
+      ${ss.length ? `<p class="mi-sub">${t.mapHere}</p><div class="mi-list">${ss.map(sessionRow).join('')}</div>` : ''}
+      ${vs.length ? `<p class="mi-sub">${t.mapBoothsHere}</p><div class="mi-list">${vs.map(vendorRow).join('')}</div>` : ''}
+      ${!ss.length && !vs.length ? `<p class="mi-text">${p.kind === 'gate' ? esc(L(EVENT.help)) : t.mapNothing}</p>` : ''}`;
   }
   let walkTimer = 0;
   function walkTo(kind, id) {
@@ -794,11 +1142,11 @@
     if (!walker) return;
     let tx, ty;
     if (kind === 'pin') {
-      const [x, y] = pinSpots()[boothNum(VENDOR_BY_ID[id])] || [238, 458];
-      tx = x + 30; ty = y + 18;
+      const [x, y] = VENDOR_BY_ID[id].spots[0];
+      tx = x + 46; ty = y + 40;
     } else {
-      const z = zoneById(id);
-      tx = z.x + z.w - 17; ty = z.y + z.h - 4;
+      const p = PLACE_BY_ID[id];
+      tx = Math.min(p.x + p.w - 30, 1290); ty = p.y + p.h - 6;
     }
     const sm = $('.snowman', walker);
     sm.classList.remove('waving');
@@ -809,15 +1157,11 @@
   }
 
   function selectMap(kind, id, scroll = true) {
+    if (!$('#map-info')) return;
     state.mapSel = [kind, id];
     $$('.venue .sel').forEach((el) => el.classList.remove('sel'));
-    const el = $(`.venue [data-${kind === 'pin' ? 'pin' : 'zone'}="${id}"]`);
-    if (el) el.classList.add('sel');
-    if (kind === 'pin') {
-      const n = boothNum(VENDOR_BY_ID[id]);
-      const z = MAP_ZONES.find((x) => x.booths && x.booths.includes(n));
-      if (z) $(`.venue [data-zone="${z.id}"]`).classList.add('sel');
-    }
+    $$(`.venue [data-${kind === 'pin' ? 'pin' : 'zone'}="${id}"]`).forEach((el) => el.classList.add('sel'));
+    if (kind === 'pin') VENDOR_BY_ID[id].spots.forEach((pt) => { const p = placeOfSpot(pt); if (p) $$(`.venue [data-zone="${p.id}"]`).forEach((el) => el.classList.add('sel')); });
     walkTo(kind, id);
     const box = $('#map-info');
     box.innerHTML = mapInfo(state.mapSel);
@@ -825,6 +1169,10 @@
     if (scroll && matchMedia('(max-width: 759px)').matches && box.getBoundingClientRect().top > innerHeight * .7) {
       box.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'nearest' });
     }
+  }
+  function viewMap() {
+    const t = T();
+    return `${pageBand(t.mapT, t.mapPageLead)}<div class="wrap page">${mapBlock()}</div>`;
   }
 
   function checklist() {
@@ -848,8 +1196,7 @@
   }
 
   const startOf = (id) => SESSIONS.find((s) => s.id === id).start;
-  const DAY_STOPS = [[startOf('s1'), 's1'], [startOf('w1-1'), 'w1-1'], [startOf('w1-2'), 'w1-2'],
-    [startOf('s3'), 's3'], [startOf('s5'), 's5'], [EVENT.end, 's5']];
+  const DAY_STOPS = [['08:30', 'marathon'], ['09:20', 'ghaim-1'], ['10:00', 'movie'], ['10:30', 'ghaim-2'], [EVENT.end, 'movie']];
   const hm = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
   function dayTrack() {
     const t = T();
@@ -1106,7 +1453,7 @@
   }
   function viewProgramme() {
     const t = T();
-    const cats = Object.entries(CATEGORIES).map(([k, c]) => [k, L(c.label), c.color]);
+    const cats = [...Object.entries(CATEGORIES).map(([k, c]) => [k, L(c.label), c.color]), ['reg', t.regChip, '#5EEAD4']];
     const table = state.progView === 'table';
     return `${pageBand(t.progTitle, t.progLead)}<div class="wrap page">
       <div class="tools">
@@ -1120,6 +1467,8 @@
           </div>
         </div>
       </div>
+      <nav class="quick" aria-label="${t.quickTitle}"><a href="#/map">${icon('i-pin')}${t.navMap}</a><a href="#/bookings">${icon('i-bag')}${t.navBookings}<span class="cart-count" hidden></span></a>
+        <a href="#/favourites">${icon('i-heart')}${t.navFavourites}</a><a href="#/info">${icon('i-info')}${t.navInfo}</a></nav>
       <p class="result-count" id="prog-count" aria-live="polite"></p>
       <div class="tl-wrap${table ? ' is-table' : ''}">
         <div class="tl-walker" aria-hidden="true"><span class="dt-bubble"></span>${snowman()}</div>
@@ -1135,8 +1484,10 @@
     const badges = (st === 'live' ? `<span class="badge live"><span class="pulse"></span>${t.badgeLive}</span>` : '')
       + (st === 'past' ? `<span class="badge past">${t.badgePast}</span>` : '')
       + (s.capacity ? `<span class="badge seats">${icon('i-users')}${t.seats(s.capacity)}</span>` : '')
-      + (s.start ? '' : `<span class="badge soon">${t.tbc}</span>`);
-    return `<li class="s-card${st ? ' is-' + st : ''}${s.start ? '' : ' is-tbc'}">
+      + (s.reg ? `<span class="badge reg">${t.regBadge}</span>` : '')
+      + (s.tbc ? `<span class="badge soon">${t.tbc}</span>` : '')
+      + (bookable(s) ? '<em class="seat-tag" data-seat="' + s.id + '"></em>' : '');
+    return `<li class="s-card${st ? ' is-' + st : ''}${s.tbc ? ' is-tbc' : ''}">
       <span class="art-tile sm">${artHTML(s.art, '', s.photo)}</span>
       <div class="s-body">
         <div class="meta"><span class="tag" style="--dot:${cat.color}">${esc(L(cat.label))}</span>${badges}</div>
@@ -1152,7 +1503,7 @@
     const n = now(), t = T();
     const q = norm(state.progQ.trim());
     const items = sorted.filter((s) =>
-      (state.progCat === 'all' || s.category === state.progCat) &&
+      (state.progCat === 'all' || (state.progCat === 'reg' ? bookable(s) : s.category === state.progCat)) &&
       (!q || norm([s.title, s.location, s.description].map(both).join(' ')).includes(q)));
     const table = state.progView === 'table';
     const sig = JSON.stringify([state.lang, state.progCat, state.progView, q, items.map((s) => s.id + statusOf(s, n))]);
@@ -1171,7 +1522,7 @@
         <th class="pt-loc">${t.colPlace}</th><th class="pt-fav"></th></tr></thead><tbody>${items.map((s) => {
         const st = statusOf(s, n), cat = CATEGORIES[s.category], title = L(s.title);
         return `<tr class="${st ? 'is-' + st : ''}">
-          <td class="pt-time">${s.start ? `${fmt(s.start)}<small>${fmt(s.end)}</small>` : `<small>${t.tbc}</small>`}</td>
+          <td class="pt-time">${s.start ? `${fmt(s.start)}<small>${fmt(s.end)}</small>` : `<small>${s.allDay ? t.allDay : t.tbc}</small>`}</td>
           <td class="pt-title"><span class="pt-name"><span class="dot" style="--dot:${cat.color}"></span>
             <button type="button" class="open" data-open="${s.id}">${esc(title)}</button></span>
             ${st === 'live' ? `<span class="badge live"><span class="pulse"></span>${t.badgeLive}</span>` : ''}
@@ -1180,25 +1531,27 @@
           <td class="pt-loc">${esc(L(s.location))}</td>
           <td class="pt-fav">${heart('s:' + s.id, title)}</td></tr>`;
       }).join('')}</tbody></table>`;
+      renderSeats();
       return;
     }
     const groups = [];
     items.forEach((s) => {
-      const key = s.start || 'tbc';
+      const key = s.start || (s.allDay ? 'allday' : 'tbc');
       const g = groups[groups.length - 1];
       if (g && g.key === key) g.items.push(s); else groups.push({ key, items: [s] });
     });
     list.innerHTML = groups.map((g) => `<section class="time-group">
-      <h2 class="tg-head"><span class="tg-dot" aria-hidden="true"></span><span class="tg-time">${g.key === 'tbc' ? t.tbc : fmt(g.key)}</span>
+      <h2 class="tg-head"><span class="tg-dot" aria-hidden="true"></span><span class="tg-time">${g.key === 'tbc' ? t.tbc : g.key === 'allday' ? t.allDay : fmt(g.key)}</span>
         <span class="tg-count">${t.sessionsCount(g.items.length)}</span></h2>
       <ul class="session-list">${g.items.map((s) => sessionCard(s, n)).join('')}</ul></section>`).join('');
+    renderSeats();
     if (progWalkerUpdate) progWalkerUpdate();
   }
 
   function viewBooths() {
     const t = T();
     const cats = Object.entries(BOOTH_CATEGORIES).map(([k, c]) => [k, L(c.label)]);
-    return `${pageBand(t.boothsPageTitle, t.boothsLead(VENDORS.length, EVENT.vendorsTarget))}<div class="wrap page">
+    return `${pageBand(t.boothsPageTitle, t.boothsLead(boothCount()))}<div class="wrap page">
       <div class="tools">
         <label class="search">${icon('i-search')}<input type="search" id="booth-search" value="${esc(state.boothQ)}"
           placeholder="${t.searchBooth}" aria-label="${t.searchBoothAria}" autocomplete="off"></label>
@@ -1236,7 +1589,7 @@
       if (matched.length || norm([v.name, v.tagline, v.description].map(both).join(' ')).includes(q)) results.push([v, matched]);
     });
     $('#booth-count').textContent = results.length ? t.vendorsIn(results.length) : '';
-    const missing = EVENT.vendorsTarget - VENDORS.length;
+    const missing = 0;
     const more = state.boothCat === 'all' && !q && missing > 0
       ? `<div class="v-card more-card">${icon('flake', 'more-flake')}<strong>${t.moreSoonT(missing)}</strong><span class="muted small">${t.moreSoonD}</span></div>` : '';
     if (!results.length) { list.innerHTML = `<div class="empty"><strong>${t.emptyT}</strong><span>${t.emptyD}</span></div>`; return; }
@@ -1261,7 +1614,6 @@
       <a class="back" href="#/booths">${icon('i-back')}${t.back}</a>
       <section class="vendor-hero">
         <div class="art-tile tile-${v.category} xl">${artHTML(v.art, name, v.photo)}</div>
-        ${sceneTag(CAT_SCENE[v.category], 'vh-sm')}
         <div class="vh-over">
           <span class="tag plain">${esc(L(BOOTH_CATEGORIES[v.category].label))}</span>
           <h1>${esc(name)}</h1>
@@ -1276,9 +1628,12 @@
         <div class="vh-actions">${shareBtn('booth/' + v.id, name)}${heart('v:' + v.id, name, 'lg')}</div>
       </div>
       <p class="vh-desc">${esc(L(v.description))}</p>
-      <h2 class="sub-head">${t.productsTitle}</h2>
+      ${v.products.length ? `<h2 class="sub-head">${t.productsTitle}</h2>
       <div class="product-grid">${v.products.map((p) => productCard(v, p)).join('')}</div>
-      <p class="note">${t.pricesNote}</p>
+      <p class="note">${t.pricesNote}</p>` : `<p class="note">${t.noMenu}</p>`}
+      ${v.link ? `<p><a class="btn btn-outline" href="${v.link}" target="_blank" rel="noopener">${t.menuOnline}</a></p>` : ''}
+      ${(v.menus || []).length ? `<h2 class="sub-head">${t.menusTitle}</h2><div class="menu-grid">${v.menus.map((m) => `<a href="${m}" target="_blank" rel="noopener"><img src="${m}" alt="${esc(L(v.name))}" loading="lazy"></a>`).join('')}</div>` : ''}
+      <p><a class="btn btn-outline" href="#/map" data-mappin="${v.id}">${icon('i-pin')}${t.showOnMap}</a></p>
       ${similar.length ? `<h2 class="sub-head">${t.similar}</h2><div class="vendor-grid">${similar.map((o) => vendorCard(o)).join('')}</div>` : ''}
     </div>`;
   }
@@ -1324,8 +1679,8 @@
       ['i-calendar', t.infoDate, dateLabel()],
       ['i-clock', t.infoTime, `${fmt(EVENT.start)} – ${fmt(EVENT.end)}`],
       ['i-pin', t.infoPlace, L(EVENT.location)],
-      ['i-bag', t.infoVendors, t.vendorsInfo(VENDORS.length, EVENT.vendorsTarget)],
-      ['i-users', t.infoWorkshops, t.workshopsInfo(WORKSHOPS.length, EVENT.workshopSeats)],
+      ['i-bag', t.infoVendors, t.vendorsInfo(boothCount())],
+      ['i-users', t.infoWorkshops, t.workshopsInfo(WORKSHOPS.length)],
       ['i-heart', t.infoGuests, t.guestsLong(EVENT.guests)],
     ].map(([ic, k, v]) => `<div class="info crystal">${icon(ic, 'icon info-icon')}<small>${k}</small><strong>${esc(v)}</strong></div>`).join('');
     return `${pageBand(t.infoTitle)}<div class="wrap page">
@@ -1338,11 +1693,12 @@
       <div class="faq">${FAQ.map((f) => `<details><summary>${esc(L(f.q))}</summary><p>${esc(L(f.a))}</p></details>`).join('')}</div>
       <div class="help">${icon('flake', 'help-flake')}<p><strong>${t.helpTitle}</strong> ${esc(L(EVENT.help))}</p></div>
       <div class="app-cards">${installCard()}${qrCard()}</div>
+      <p class="org-link"><a class="btn btn-outline" href="#/organiser">${icon('i-users')}${t.orgLink}</a></p>
     </div>`;
   }
   function qrCard(cls = '') {
     const t = T();
-    return `<div class="qr-card crystal ${cls}"><img src="media/qr.png" alt="QR" width="112" height="112">
+    return `<div class="qr-card crystal ${cls}"><span class="qr-box">${qrSVG(EVENT.appUrl, 'QR')}</span>
       <div><strong>${t.qrTitle}</strong><p class="muted small">${t.qrText}</p></div></div>`;
   }
 
@@ -1413,16 +1769,19 @@
     const st = statusOf(s, now());
     const title = L(s.title);
     const slots = s.workshop ? SESSIONS.filter((x) => x.workshop === s.workshop) : [];
-    return `<div class="sh-art"><div class="art-tile">${artHTML(s.art, title, s.photo)}</div>${sceneTag(WS_SCENE[s.workshop])}</div>
+    return `<div class="sh-art"><div class="art-tile">${artHTML(s.art, title, s.photo)}</div></div>
       <div class="sh-body">
         <span class="tag" style="--dot:${cat.color}">${esc(L(cat.label))}</span>
         <h2 id="sh-title">${esc(title)}</h2>
         <div class="facts">
           <p>${icon('i-clock')}${timeRange(s)}${s.slot ? ` · ${t.slotLabel(s.slot)}` : ''}</p>
           <p>${icon('i-pin')}${esc(L(s.location))}</p>
-          ${s.capacity ? `<p>${icon('i-users')}${t.seatsLong(s.capacity)}</p>` : ''}
+          ${s.capacity ? `<p>${icon('i-users')}${s.reserve ? t.seatsReserve(s.capacity, s.capacity + s.reserve) : t.seatsLong(s.capacity)}</p>` : ''}
+          ${s.price ? `<p>${icon('i-bag')}${esc(L(s.price))}</p>` : ''}
+          ${s.tbc ? '' : `<p>${icon('i-check')}${s.reg ? t.regNeeded : t.noReg}</p>`}
         </div>
-        ${s.workshop && bookingOn() ? bookBox(s) : ''}
+        ${s.tbc ? `<p class="status-pill">${t.tbcNote}</p>` : ''}
+        ${bookable(s) ? bookBox(s) : ''}
         ${st === 'live' || st === 'past' ? `<p class="status-pill ${st}">${st === 'live' ? t.badgeLive : t.pastNote}</p>` : ''}
         <p class="sh-desc">${esc(L(s.description))}</p>
         ${slots.length ? `<div class="sh-slots"><p class="sh-slots-title">${t.slotsTitle}</p>${slots.map((x) =>
@@ -1431,6 +1790,7 @@
           ${favButton('s:' + s.id, title)}
           <div class="sh-more">
             ${s.start ? `<button type="button" class="btn btn-outline" data-ics="${s.id}">${icon('i-cal-add')}${t.addCal}</button>` : ''}
+            ${s.place ? `<a class="btn btn-outline" href="#/map" data-mapgo="${s.place}">${icon('i-pin')}${t.showOnMap}</a>` : ''}
             <button type="button" class="btn btn-outline" data-share="session/${s.id}" data-title="${esc(title)}">${icon('i-share')}${t.share}</button>
           </div>
         </div>
@@ -1440,7 +1800,7 @@
     const t = T();
     const [v, p] = productOf(key);
     const name = L(p.name);
-    return `<div class="sh-art"><div class="art-tile tile-${v.category}">${artHTML(p.art, name, p.photo)}</div>${sceneTag(CAT_SCENE[v.category])}</div>
+    return `<div class="sh-art"><div class="art-tile tile-${v.category}">${artHTML(p.art, name, p.photo)}</div></div>
       <div class="sh-body">
         <span class="tag plain">${esc(L(BOOTH_CATEGORIES[v.category].label))}</span>
         <h2 id="sh-title">${esc(name)}</h2>
@@ -1463,7 +1823,7 @@
     if (sheet.dataset.id !== id) state.bookMsg = null;
     sheet.dataset.kind = kind;
     sheet.dataset.id = id;
-    if (kind === 'session' && bookingOn() && /^w\d-\d$/.test(id)) loadSeats();
+    if (kind === 'session' && bookable(sessionById(id))) loadSeats();
     $('#sh-content').innerHTML = kind === 'product' ? productSheet(id) : sessionSheet(id);
     if (!sheet.open) sheet.showModal();
     sheet.scrollTop = 0;
@@ -1485,10 +1845,10 @@
     return plan.items.map(({ kind, id }) => {
       if (kind === 'session') {
         const s = SESSIONS.find((x) => x.id === id);
-        return { kind, id, title: L(s.title), sub: timeRange(s), photo: s.photo, attr: `data-open="${id}"` };
+        return { kind, id, title: L(s.title), sub: timeRange(s), art: s.art, photo: s.photo, attr: `data-open="${id}"` };
       }
       const [v, p] = productOf(id);
-      return { kind, id, title: L(p.name), sub: L(v.name), photo: p.photo, attr: `data-product="${id}"` };
+      return { kind, id, title: L(p.name), sub: L(v.name), art: p.art, photo: p.photo, attr: `data-product="${id}"` };
     });
   }
   function renderQuiz() {
@@ -1502,7 +1862,7 @@
         <div class="q-progress" aria-hidden="true">${QUIZ.questions.map((_, i) => `<span class="${i <= quizStep ? 'on' : ''}"></span>`).join('')}</div>
         <h2 id="quiz-title">${esc(L(q.q))}</h2>
         <div class="q-options n${q.options.length}">${q.options.map((o, i) => `<button type="button" class="q-opt tilt" data-qopt="${i}">
-          <span class="art-tile"><img class="photo" src="${o.photo}" alt=""></span><span class="q-label">${esc(L(o.label))}</span></button>`).join('')}</div>
+          <span class="art-tile">${artHTML(o.art, '', o.photo)}</span><span class="q-label">${esc(L(o.label))}</span></button>`).join('')}</div>
         ${quizStep ? `<button type="button" class="link q-back" data-qback>${icon('i-back')}${t.qBack}</button>` : ''}
       </div>`;
       return;
@@ -1513,12 +1873,14 @@
       <h2 id="quiz-title" class="q-persona">${esc(L(persona.title))}</h2>
       <p class="muted">${esc(L(persona.text))}</p>
       <div class="plan">${planItems(state.plan).map((it, i) => `<button type="button" class="plan-item" ${it.attr}>
-        <span class="art-tile sm"><img class="photo" src="${it.photo}" alt=""></span>
+        <span class="art-tile sm">${artHTML(it.art, '', it.photo)}</span>
         <span><small>${[t.planWorkshop, t.planDrink, t.planShop][i]}</small><strong>${esc(it.title)}</strong><em>${esc(it.sub)}</em></span>
       </button>`).join('')}</div>
+      <p class="plan-hint">${icon('i-info')}${t.planHint}</p>
       <div class="sh-actions">
-        <button type="button" class="btn btn-primary" data-saveplan>${icon('i-heart')}${t.savePlan}</button>
+        <button type="button" class="btn btn-primary btn-save" data-saveplan>${icon('i-heart')}${t.savePlan}</button>
         <div class="sh-more">
+          <button type="button" class="btn btn-outline" data-cart-add="${state.plan.items[0].id}">${icon('i-bag')}${t.bookPlanWs}</button>
           <button type="button" class="btn btn-outline" data-maker>${icon('i-card')}${t.makeCard}</button>
           <button type="button" class="btn btn-outline" data-quiz>${t.retake}</button>
         </div>
@@ -1580,9 +1942,10 @@
 
     const favItems = [...state.favs].filter((k) => k.startsWith('s:') || k.startsWith('p:'))
       .map((k) => ({ kind: k.startsWith('s:') ? 'session' : 'product', id: k.slice(2) }));
-    const items = [...favItems, { kind: 'session', id: 'w1-1' }, { kind: 'product', id: 'nadfa/latte' }, { kind: 'product', id: 'frost/earrings' }];
+    const items = [...favItems, { kind: 'session', id: 'ghaim-1' }, { kind: 'product', id: 'noa-matcha/classic' }, { kind: 'product', id: 'rozenda/box' }];
     return { persona: null, items: items.slice(0, 3) };
   }
+  function qrDataUrl(text) { const q = qrcode(0, 'M'); q.addData(text); q.make(); return q.createDataURL(6, 2); }
   async function drawCard() {
     const t = T(), rtl = state.lang === 'ar', id = ++cardDraw;
     const W = 1080, H = 1350, c = document.createElement('canvas');
@@ -1593,8 +1956,10 @@
     const plan = cardPlan();
     const items = planItems(plan);
 
-    const photos = location.protocol.startsWith('http') ? await Promise.all(items.map((it) => loadImg(it.photo))) : [];
-    const qr = location.protocol.startsWith('http') ? await loadImg('media/qr.png') : null;
+    const artUrl = (k) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="#CFE6F7"/>${ART[k] || ART.flake}</svg>`)}`;
+    const photos = await Promise.all(items.map((it) => loadImg(it.photo && location.protocol.startsWith('http') ? it.photo : artUrl(it.art))));
+    const qr = typeof qrcode === 'function' ? await loadImg(qrDataUrl(EVENT.appUrl)) : null;
+    const logo = location.protocol.startsWith('http') ? await loadImg('media/logo.jpg') : null;
     if (id !== cardDraw) return;
 
     const bg = g.createLinearGradient(0, 0, 0, H);
@@ -1622,6 +1987,7 @@
       g.font = font; g.fillStyle = color; g.textAlign = align; g.textBaseline = 'middle';
       g.direction = rtl ? 'rtl' : 'ltr'; g.fillText(s, x, y);
     };
+    if (logo) { g.save(); g.beginPath(); g.arc(W - 125, 129, 66, 0, 7); g.clip(); g.drawImage(logo, W - 191, 63, 132, 132); g.restore(); }
     text(t.cardMy, W / 2, 130, '500 38px Tajawal', '#CFE6F7');
     g.direction = 'ltr';
     g.font = '700 124px "Cormorant Garamond"'; g.fillStyle = crystal(170, 290); g.textAlign = 'center'; g.fillText('The Winter Day', W / 2, 228);
@@ -1710,6 +2076,20 @@
   document.addEventListener('click', (e) => {
     if (e.target.closest('#lang-btn')) { setLanguage(state.lang === 'ar' ? 'en' : 'ar'); return; }
     if (e.target.closest('.toast-go')) $('#toast').classList.remove('show');
+    const cAdd = e.target.closest('[data-cart-add]');
+    if (cAdd) { addToCart(cAdd.dataset.cartAdd); return; }
+    const cRem = e.target.closest('[data-cart-remove]');
+    if (cRem) { removeFromCart(cRem.dataset.cartRemove); return; }
+    const tCan = e.target.closest('[data-ticket-cancel]');
+    if (tCan) { cancelTicket(tCan.dataset.ticketCancel, tCan); return; }
+    const mg = e.target.closest('[data-mapgo]');
+    if (mg) { state.mapSel = ['zone', mg.dataset.mapgo]; [sheet, quizEl].forEach((d) => d.open && d.close()); if (state.route.name === 'map') { e.preventDefault(); selectMap('zone', mg.dataset.mapgo); } return; }
+    const mpin = e.target.closest('[data-mappin]');
+    if (mpin) { state.mapSel = ['pin', mpin.dataset.mappin]; return; }
+    const ci = e.target.closest('[data-checkin]');
+    if (ci) { checkIn(ci.dataset.checkin); return; }
+    if (e.target.closest('[data-org-refresh]')) { state.orgMsg = ''; loadOrganiser(); return; }
+    if (e.target.closest('[data-org-logout]')) { try { localStorage.removeItem(ORG_KEY); } catch (err) { } state.orgMsg = ''; renderView(); return; }
     if (e.target.closest('dialog a[href^="#"]')) [sheet, quizEl, makerEl].forEach((d) => d.open && d.close());
     const fav = e.target.closest('[data-fav]');
     if (fav) { if (!state.favs.has(fav.dataset.fav)) favPop(fav); toggleFav(fav.dataset.fav); return; }
@@ -1728,8 +2108,6 @@
     if (shareEl) { share(shareEl.dataset.share, shareEl.dataset.title); return; }
     const ics = e.target.closest('[data-ics]');
     if (ics) { downloadICS(ics.dataset.ics); return; }
-    const cancelB = e.target.closest('[data-book-cancel]');
-    if (cancelB) { cancelBooking(cancelB.dataset.bookCancel, cancelB); return; }
     if (e.target.closest('[data-book-retry]')) { state.seatsErr = false; renderSeats(); loadSeats(); return; }
     if (e.target.closest('[data-install]') && installPrompt) {
       installPrompt.prompt();
@@ -1853,25 +2231,32 @@
     }, 900);
   }
 
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
     navigator.serviceWorker.register('sw.js').catch(() => { });
   }
 
   applyLanguage();
   setGlobalSnow(load(SNOW_KEY, !calm()));
   renderFavCounts();
+  state.cart = state.cart.filter((id) => bookable(sessionById(id)));
+  renderCartCount();
   onRoute();
   hideSplash();
   setInterval(tick, 30000);
   document.addEventListener('submit', (e) => {
-    const f = e.target.closest('form[data-book]');
-    if (!f) return;
-    e.preventDefault();
-    const input = $('#book-name', f);
-    const name = input.value.trim();
-    if (!name) { state.bookMsg = { slot: f.dataset.book, text: T().bookErr.name }; renderSeats(); input.focus(); return; }
-    rawSet('wd-name', name);
-    book(f.dataset.book, name, f);
+    const cf = e.target.closest('form[data-cart]');
+    if (cf) {
+      e.preventDefault();
+      const input = $('#cart-name', cf), name = input.value.trim();
+      if (!name) { input.focus(); return; }
+      rawSet('wd-name', name);
+      confirmCart(name);
+      return;
+    }
+    const ok = e.target.closest('form[data-orgkey]');
+    if (ok) { e.preventDefault(); const k = $('#org-key', ok).value.trim(); if (k) { rawSet(ORG_KEY, k); state.orgMsg = ''; renderView(); } return; }
+    const oc = e.target.closest('form[data-orgcheck]');
+    if (oc) { e.preventDefault(); checkIn($('#org-code', oc).value); }
   });
-  if (bookingOn()) setInterval(() => { if (!document.hidden && ($('[data-seat]') || (sheet.open && $('#book-box')))) loadSeats(); }, 45000);
+  if (EVENT.bookingUrl) setInterval(() => { if (!document.hidden && ($('[data-seat]') || (sheet.open && $('#book-box')))) loadSeats(); }, 45000);
 })();

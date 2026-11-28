@@ -1,7 +1,8 @@
-const CACHE = 'winterday-v12';
+const CACHE = 'winterday-app-v1';
 const SHELL = [
   './', 'index.html', 'style.css', 'app.js', 'data.js', 'art.js', 'manifest.webmanifest',
-  'media/hero-poster.jpg', 'media/qr.png', 'media/icons/icon-192.png',
+  'media/hero-poster.jpg', 'media/logo.jpg', 'media/icons/icon-192.png',
+  'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js',
 ];
 
 self.addEventListener('install', (e) => {
@@ -17,7 +18,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   const url = new URL(req.url);
-  if (req.method !== 'GET' || url.origin !== location.origin || url.pathname.endsWith('.mp4')) return;
+  if (req.method !== 'GET' || (url.origin !== location.origin && url.hostname !== 'cdnjs.cloudflare.com') || url.pathname.endsWith('.mp4')) return;
   e.respondWith(caches.open(CACHE).then(async (cache) => {
     const cached = await cache.match(req, { ignoreSearch: true });
     const fresh = fetch(req).then((res) => {

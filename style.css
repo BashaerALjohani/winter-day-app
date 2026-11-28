@@ -105,7 +105,7 @@ h1, h2, h3 { line-height: 1.25; }
 .lang-btn:hover { background: rgba(255, 255, 255, .1); border-color: rgba(207, 230, 247, .5); }
 
 .tabbar {
-  position: fixed; inset-inline: 0; bottom: 0; z-index: 30; display: grid; grid-template-columns: repeat(5, 1fr);
+  position: fixed; inset-inline: 0; bottom: 0; z-index: 30; display: grid; grid-template-columns: repeat(6, 1fr);
   height: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); padding: 6px 6px env(safe-area-inset-bottom);
   background: rgba(4, 11, 28, .8); backdrop-filter: saturate(1.4) blur(20px); -webkit-backdrop-filter: saturate(1.4) blur(20px);
   border-top: 1px solid var(--line);
@@ -1019,3 +1019,112 @@ details p { margin: 0 0 15px; color: var(--muted); }
   .reveal { opacity: 1; translate: none; }
   .tilt { transform: none; }
 }
+
+/* ---- Unit 28 changes: logo (CR1), real floor-plan map (CR1/CR3), cart, tickets and organiser view (CR3) ---- */
+.brand-logo { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px rgba(207, 230, 247, .55), 0 0 14px rgba(207, 230, 247, .35); }
+.splash-logo { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px rgba(207, 230, 247, .6), 0 0 40px rgba(207, 230, 247, .45); animation: splash-spin 1.3s cubic-bezier(.2, .7, .2, 1) both; }
+.hero-logo { display: block; width: 140px; height: 140px; margin: 0 auto 12px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px rgba(255, 255, 255, .7), 0 18px 40px -14px rgba(0, 0, 0, .7); }
+.tabbar a { font-size: 10.5px; }
+.tabbar svg { width: 44px; padding: 4px 11px; }
+.cart-count { display: inline-grid; place-items: center; min-width: 18px; padding: 0 5px; border-radius: 999px; background: #7EE7D6; color: var(--ink); font-size: 11px; font-weight: 800; line-height: 18px; }
+.tabbar .cart-count { position: absolute; top: 2px; inset-inline-start: calc(50% + 8px); box-shadow: 0 0 0 2px var(--bg); }
+.badge.reg { background: rgba(126, 231, 214, .14); color: #A8F0E3; font-weight: 600; }
+.s-card .seat-tag, .pt-title .seat-tag { color: #9FD4F5; font-size: 11.5px; }
+.s-card .seat-tag.mine { color: #7EE7D6; }
+.s-card .seat-tag.low { color: #FDBA74; }
+.quick { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.quick a { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(255, 255, 255, .04); color: var(--text); text-decoration: none; font-size: 13.5px; font-weight: 700; }
+.quick a .icon { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.9; }
+.quick a:hover { background: rgba(159, 212, 245, .14); }
+.status-pill { padding: 8px 12px; border-radius: 12px; background: rgba(250, 214, 140, .1); color: #F6DFA8; font-size: 13.5px; }
+.book-row2 { display: flex; flex-wrap: wrap; gap: 8px; }
+.book-note { margin: 0; font-size: 12.5px; color: var(--muted); }
+.plan-hint { display: flex; gap: 8px; align-items: flex-start; margin: 4px 0 0; padding: 10px 12px; border-radius: 14px; background: rgba(126, 231, 214, .08); color: #CFF5EE; font-size: 13.5px; }
+.plan-hint .icon { flex: none; width: 18px; height: 18px; margin-top: 2px; fill: none; stroke: currentColor; stroke-width: 2; }
+.btn-save { font-size: 16px; padding-inline: 22px; box-shadow: 0 0 0 3px rgba(126, 231, 214, .35); }
+.exp-q { display: grid; place-items: center; background: #EAF3FC; }
+.exp-q svg { width: 80%; height: 80%; }
+
+/* real floor-plan map */
+.venue { max-height: 80vh; }
+.venue .m-border { fill: rgba(159, 212, 245, .03); stroke: rgba(207, 230, 247, .45); stroke-width: 3; }
+.mz rect, .mz ellipse, .mz path { fill: rgba(159, 212, 245, .06); stroke: rgba(207, 230, 247, .3); stroke-width: 2.5; transition: fill .25s, stroke .25s; }
+.mz text { font-size: 30px; }
+.mz.k-building rect { fill: rgba(126, 231, 214, .1); stroke: rgba(126, 231, 214, .5); }
+.mz.k-yard rect { fill: rgba(143, 200, 140, .1); stroke: rgba(160, 215, 150, .45); }
+.mz.k-hall rect { fill: rgba(242, 210, 122, .1); stroke: rgba(242, 210, 122, .5); }
+.mz.k-hall text, .mz.k-booth text { font-size: 22px; }
+.mz.k-booth rect { fill: rgba(232, 176, 122, .12); stroke: rgba(232, 176, 122, .55); }
+.mz.k-cafes rect { fill: rgba(232, 176, 122, .16); stroke: rgba(232, 176, 122, .7); }
+.mz.k-cafes text { font-size: 20px; }
+.mz.k-workshop rect, .mz.k-workshop ellipse { fill: rgba(29, 79, 145, .35); stroke: rgba(159, 212, 245, .7); }
+.mz.k-room rect, .mz.k-room path { fill: rgba(183, 192, 255, .1); stroke: rgba(183, 192, 255, .5); }
+.mz.k-service rect { fill: rgba(255, 255, 255, .03); }
+.mz.k-gate rect { fill: rgba(126, 231, 214, .12); stroke: rgba(126, 231, 214, .7); stroke-dasharray: 10 7; }
+.mz.k-outside rect { fill: rgba(255, 255, 255, .02); stroke: rgba(207, 230, 247, .4); stroke-dasharray: 12 8; }
+.mz.k-corridor rect { fill: rgba(255, 255, 255, .05); }
+.mz:hover rect, .mz:hover ellipse, .mz:hover path, .mz:focus-visible rect { fill: rgba(159, 212, 245, .2); stroke: rgba(207, 230, 247, .8); }
+.mz.sel rect, .mz.sel ellipse, .mz.sel path { fill: rgba(207, 230, 247, .26); stroke: #FFFFFF; stroke-width: 5; }
+.mp circle { stroke-width: 4; }
+.mp text { font-size: 26px; }
+.mp.is-tbc circle { fill: rgba(255, 255, 255, .25); stroke-dasharray: 6 5; }
+.msp { cursor: pointer; outline: none; }
+.msp rect { fill: #7EE7D6; stroke: #FFFFFF; stroke-width: 4; filter: drop-shadow(0 0 8px rgba(126, 231, 214, .7)); transform-box: fill-box; transform-origin: center; transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); }
+.msp use { fill: none; stroke: #061633; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.msp circle { fill: #061633; stroke: #fff; stroke-width: 3; }
+.msp text { fill: #fff; font: 800 20px "Tajawal", sans-serif; text-anchor: middle; pointer-events: none; }
+.msp:hover rect, .msp.sel rect { transform: scale(1.18); }
+.map-legend .lg-prog { border-radius: 4px; background: #7EE7D6; box-shadow: 0 0 6px #7EE7D6; }
+.map-note a { color: var(--accent); font-weight: 700; }
+
+/* cart, tickets, organiser */
+.cart-box { padding: 18px; border-radius: var(--radius); margin-bottom: 22px; }
+.cart-box .sub-head, .bookings > .sub-head { display: flex; align-items: center; gap: 8px; }
+.sub-head .icon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; }
+.cart-list { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 10px; }
+.cart-row { display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center; padding: 10px; border-radius: 16px; background: rgba(255, 255, 255, .04); border: 1px solid var(--line); }
+.cart-row.has-problem { border-color: rgba(255, 180, 168, .6); }
+.cart-row .art-tile.sm { width: 52px; height: 52px; }
+.cart-row b .open { font: inherit; font-weight: 800; color: var(--text); background: none; border: 0; padding: 0; cursor: pointer; text-align: start; }
+.cart-row small { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; color: var(--muted); font-size: 12.5px; }
+.cart-row small .icon { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; }
+.cart-row .cart-seat { color: #9FD4F5; font-weight: 700; }
+.cart-row .cart-warn { color: #FFB4A8; font-weight: 700; }
+.cart-form { display: grid; gap: 8px; }
+.cart-form label { font-weight: 700; }
+.local-note { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border-radius: 14px; background: rgba(250, 214, 140, .1); color: #F6DFA8; }
+.local-note .icon { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+.ticket-list { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+.ticket { display: grid; grid-template-columns: 132px 1fr; gap: 16px; padding: 16px; border-radius: var(--radius); align-items: start; }
+.ticket.is-off { opacity: .55; }
+.tk-qr { display: grid; place-items: center; width: 132px; height: 132px; padding: 6px; border-radius: 14px; background: #fff; }
+.tk-qr svg { width: 100%; height: 100%; }
+.tk-qr .icon { width: 40px; height: 40px; fill: none; stroke: #061633; stroke-width: 2; }
+.tk-body h3 { margin: 4px 0; font-size: 18px; }
+.tk-body h3 .open { font: inherit; color: var(--text); background: none; border: 0; padding: 0; cursor: pointer; text-align: start; }
+.tk-body .loc { margin: 2px 0; }
+.tk-status { display: inline-block; padding: 2px 12px; border-radius: 999px; background: rgba(126, 231, 214, .16); color: #A8F0E3; font-size: 12.5px; font-weight: 800; }
+.tk-status.big { font-size: 15px; padding: 4px 16px; }
+.ticket.is-reserve .tk-status { background: rgba(250, 214, 140, .16); color: #F6DFA8; }
+.tk-code { margin: 8px 0 4px; }
+.tk-code small { display: block; color: var(--muted); font-size: 11.5px; }
+.tk-code b { font-size: 18px; letter-spacing: 1px; }
+.tk-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.qr-fallback { font: 800 16px/1.2 monospace; color: #061633; text-align: center; word-break: break-all; }
+.qr-box { display: grid; place-items: center; width: 112px; height: 112px; padding: 4px; border-radius: 12px; background: #fff; flex: none; }
+.qr-box svg { width: 100%; height: 100%; }
+.ticket-view { padding: 20px; border-radius: var(--radius); display: grid; gap: 10px; justify-items: start; }
+.org-login, .org-check { display: grid; gap: 8px; padding: 18px; border-radius: var(--radius); margin-bottom: 14px; }
+.org-tools { display: flex; gap: 8px; margin-bottom: 14px; }
+.org-table td, .org-table th { padding: 8px 10px; text-align: start; }
+.org-list { list-style: none; padding: 0; display: grid; gap: 8px; }
+.org-list li { padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, .04); border: 1px solid var(--line); }
+.org-list small { display: block; color: var(--muted); }
+.org-link { margin-top: 18px; text-align: center; }
+.menu-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); margin-bottom: 16px; }
+.menu-grid img { width: 100%; border-radius: 16px; border: 1px solid var(--line-2); display: block; }
+@media (max-width: 480px) {
+  .ticket { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .tk-actions { justify-content: center; }
+}
+.mz.k-service text { font-size: 19px; }

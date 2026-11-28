@@ -128,6 +128,27 @@ const ART = (() => {
       <g fill="${I}"><rect x="28" y="40" width="6" height="6" rx="1"/><rect x="28" y="54" width="6" height="6" rx="1"/><rect x="28" y="68" width="6" height="6" rx="1"/><rect x="28" y="82" width="6" height="6" rx="1"/>
       <rect x="86" y="40" width="6" height="6" rx="1"/><rect x="86" y="54" width="6" height="6" rx="1"/><rect x="86" y="68" width="6" height="6" rx="1"/><rect x="86" y="82" width="6" height="6" rx="1"/></g>
       <path d="M54 54v20l18-10z" fill="${S}"/>`,
+    pottery: `${shadow(99, 34)}<path d="M38 44h44c0 10-8 14-8 22 0 12 12 14 12 24 0 6-6 8-12 8H46c-6 0-12-2-12-8 0-10 12-12 12-24 0-8-8-12-8-22z" fill="${C2}"/>
+      <path d="M38 44h44" stroke="${B}" stroke-width="6" stroke-linecap="round"/><path d="M42 74c10 4 26 4 36 0" fill="none" stroke="${C1}" stroke-width="4"/>${flake(60, 86, 6, I, 2)}`,
+
+    bike: `${shadow(100, 40)}<g fill="none" stroke="${W}" stroke-width="6"><circle cx="34" cy="80" r="16"/><circle cx="86" cy="80" r="16"/></g>
+      <path d="M34 80l16-30h22l14 30M50 50l12 30h-28M62 80l14-30M46 44h12M72 50l-4-10h10" fill="none" stroke="${N}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`,
+
+    slush: `${shadow(100, 26)}<path d="M38 40h44l-6 56H44z" fill="${I}"/><path d="M40 52h40l-5 44H45z" fill="#F4A8B8"/>
+      <ellipse cx="60" cy="38" rx="26" ry="12" fill="${S}"/><path d="M66 34l10-22" stroke="${W}" stroke-width="5" stroke-linecap="round"/>`,
+
+    sushi: `${shadow(98, 38)}<rect x="22" y="70" width="76" height="16" rx="6" fill="${B}"/>
+      <g><circle cx="42" cy="60" r="15" fill="${N}"/><circle cx="42" cy="60" r="10" fill="${S}"/><circle cx="42" cy="60" r="4" fill="#F28C6B"/></g>
+      <g><circle cx="78" cy="60" r="15" fill="${N}"/><circle cx="78" cy="60" r="10" fill="${S}"/><circle cx="78" cy="60" r="4" fill="#7BC47F"/></g>`,
+
+    plant: `${shadow(100, 30)}<path d="M42 70h36l-5 28H47z" fill="${C2}"/><rect x="38" y="64" width="44" height="9" rx="3" fill="${B}"/>
+      <path d="M60 64V36" stroke="#3E8E5A" stroke-width="4"/><path d="M60 48c-14 0-20-10-20-18 10 0 20 6 20 18zM60 42c12 0 18-10 18-18-10 0-18 6-18 18z" fill="#5FB27A"/>`,
+
+    flower: `${shadow(100, 26)}<path d="M60 96V50" stroke="#3E8E5A" stroke-width="4"/><path d="M60 78c-10 0-16-6-16-12 8 0 16 4 16 12z" fill="#5FB27A"/>
+      <g fill="#F4A8B8"><circle cx="60" cy="30" r="10"/><circle cx="72" cy="40" r="10"/><circle cx="68" cy="54" r="10"/><circle cx="52" cy="54" r="10"/><circle cx="48" cy="40" r="10"/></g><circle cx="60" cy="43" r="8" fill="${G}"/>`,
+
+    popcorn: `${shadow(100, 28)}<g fill="${S}" stroke="${I}" stroke-width="2"><circle cx="44" cy="36" r="11"/><circle cx="60" cy="30" r="12"/><circle cx="76" cy="36" r="11"/><circle cx="52" cy="44" r="10"/><circle cx="68" cy="44" r="10"/></g>
+      <path d="M34 44h52l-8 54H42z" fill="${S}"/><path d="M42 44l4 54M60 44v54M78 44l-4 54" stroke="#E25B5B" stroke-width="7"/>`,
   };
 })();
 

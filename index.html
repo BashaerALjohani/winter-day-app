@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>The Winter Day | برنامج الفعالية</title>
-  <meta name="description" content="تطبيق The Winter Day: البرنامج والورش والبوثات – 17 ديسمبر | The Winter Day app: programme, workshops and booths – 17 December">
+  <meta name="description" content="تطبيق The Winter Day: البرنامج والحجز والخريطة – 3 ديسمبر 2026 | The Winter Day app: programme, registration and map – 3 December 2026">
   <meta name="theme-color" content="#050E22">
   <link rel="icon" type="image/png" href="media/icons/favicon-48.png">
   <link rel="apple-touch-icon" href="media/icons/apple-touch-icon.png">
@@ -14,9 +14,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta property="og:type" content="website">
   <meta property="og:title" content="The Winter Day">
-  <meta property="og:description" content="يوم مفتوح بطابع شتوي · 17 ديسمبر – البرنامج والورش والبوثات">
-  <meta property="og:image" content="https://bashaeraljohani.github.io/winter-day-programme/media/teaser-poster-ar.jpg">
-  <meta property="og:url" content="https://bashaeraljohani.github.io/winter-day-programme/">
+  <meta property="og:description" content="يوم مفتوح بطابع شتوي · 3 ديسمبر – البرنامج والحجز والخريطة">
+  <meta property="og:image" content="https://bashaeraljohani.github.io/winter-day-app/media/logo.jpg">
+  <meta property="og:url" content="https://bashaeraljohani.github.io/winter-day-app/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -65,16 +65,18 @@
   </svg>
 
   <div id="splash" aria-hidden="true">
-    <svg><use href="#flake"/></svg>
+    <img class="splash-logo" src="media/logo.jpg" alt="" width="150" height="150">
     <span dir="ltr">The Winter Day</span>
   </div>
 
   <header class="topbar">
-    <a href="#/" class="brand" aria-label="The Winter Day"><svg aria-hidden="true"><use href="#flake"/></svg><span dir="ltr">The Winter Day</span></a>
+    <a href="#/" class="brand" aria-label="The Winter Day"><img class="brand-logo" src="media/logo.jpg" alt="" width="34" height="34"><span dir="ltr">The Winter Day</span></a>
     <nav class="top-nav" data-i18n-aria="navAria" aria-label="التنقل">
       <a href="#/" data-route="home" data-i18n="navHome">الرئيسية</a>
       <a href="#/programme" data-route="programme" data-i18n="navProgramme">البرنامج</a>
+      <a href="#/map" data-route="map" data-i18n="navMap">الخريطة</a>
       <a href="#/booths" data-route="booths" data-i18n="navBooths">البوثات</a>
+      <a href="#/bookings" data-route="bookings"><span data-i18n="navBookings">حجوزاتي</span> <span class="cart-count" hidden></span></a>
       <a href="#/favourites" data-route="favourites"><span data-i18n="navFavourites">المفضلة</span> <span class="fav-count" hidden></span></a>
       <a href="#/info" data-route="info" data-i18n="navInfo">معلومات</a>
     </nav>
@@ -91,9 +93,10 @@
   <nav class="tabbar" data-i18n-aria="navAria" aria-label="التنقل">
     <a href="#/" data-route="home"><svg aria-hidden="true"><use href="#i-home"/></svg><span data-i18n="navHome">الرئيسية</span></a>
     <a href="#/programme" data-route="programme"><svg aria-hidden="true"><use href="#i-calendar"/></svg><span data-i18n="navProgramme">البرنامج</span></a>
+    <a href="#/map" data-route="map"><svg aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="navMap">الخريطة</span></a>
+    <a href="#/bookings" data-route="bookings"><svg aria-hidden="true"><use href="#i-card"/></svg><span data-i18n="navBookings">حجوزاتي</span><span class="cart-count" hidden></span></a>
     <a href="#/booths" data-route="booths"><svg aria-hidden="true"><use href="#i-bag"/></svg><span data-i18n="navBooths">البوثات</span></a>
     <a href="#/favourites" data-route="favourites"><svg aria-hidden="true"><use href="#i-heart"/></svg><span data-i18n="navFavourites">المفضلة</span><span class="fav-count" hidden></span></a>
-    <a href="#/info" data-route="info"><svg aria-hidden="true"><use href="#i-info"/></svg><span data-i18n="navInfo">معلومات</span></a>
   </nav>
 
   <dialog id="sheet" class="sheet" aria-labelledby="sh-title">
@@ -113,6 +116,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
   <script src="art.js"></script>
   <script src="data.js"></script>
   <script src="app.js"></script>
