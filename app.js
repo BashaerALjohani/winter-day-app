@@ -1168,7 +1168,8 @@
       tx = x + 46; ty = y + 40;
     } else {
       const p = PLACE_BY_ID[id];
-      tx = Math.min(p.x + p.w - 30, 1290); ty = p.y + p.h - 6;
+      // stand just outside the place so its marker stays visible
+      tx = p.x + p.w + 34 > 1280 ? p.x - 34 : p.x + p.w + 34; ty = Math.min(p.y + p.h + 30, 1215);
     }
     const sm = $('.snowman', walker);
     sm.classList.remove('waving');
