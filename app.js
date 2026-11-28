@@ -113,7 +113,7 @@
       seatsOf: (l, c) => (l ? `باقي ${l} من ${c}` : 'مكتملة'), reserveLeft: (l) => `احتياط: باقي ${l}`,
       localMode: 'وضع تجريبي: الحجز ينحفظ في هذا الجهاز بس لين يتفعّل نظام الحجز الجديد.',
       orgTitle: 'لوحة المنظّمين', orgLead: 'عدد الحجوزات لكل فقرة، وتسجيل دخول التذاكر.', orgKey: 'رمز المنظّمين', orgKeyPh: 'اكتبي الرمز', orgEnter: 'دخول',
-      orgBad: 'الرمز غلط.', orgCheckPh: 'رقم التذكرة WD-…', orgCheck: 'تسجيل دخول تذكرة', orgChecked: (x) => `تم الدخول: ${x}`, orgNotFound: 'ما لقينا التذكرة.',
+      orgBad: 'الرمز غلط.', orgCheckPh: 'رقم التذكرة WD-…', orgCheck: 'تسجيل دخول تذكرة', orgCheckBtn: 'سجّلي', orgChecked: (x) => `تم الدخول: ${x}`, orgNotFound: 'ما لقينا التذكرة.',
       orgAlready: 'هذي التذكرة دخلت من قبل.', orgCol: ['الفقرة', 'الوقت', 'مؤكد', 'احتياط', 'دخلوا'], orgList: 'كل الحجوزات', orgSearch: 'ابحثي بالاسم أو رقم التذكرة',
       orgLink: 'للمنظّمين: لوحة الحجوزات', orgRefresh: 'تحديث', orgLogout: 'خروج',
       ticketTitle: 'التذكرة', ticketCheckIn: 'سجّلي دخولها', ticketUnknown: 'التذكرة غير موجودة.',
@@ -219,7 +219,7 @@
       seatsOf: (l, c) => (l ? `${l} of ${c} left` : 'Full'), reserveLeft: (l) => `Reserve: ${l} left`,
       localMode: 'Test mode: bookings are saved on this device only until the new booking system is switched on.',
       orgTitle: 'Organiser view', orgLead: 'Bookings for each session, and ticket check-in.', orgKey: 'Organiser code', orgKeyPh: 'Type the code', orgEnter: 'Enter',
-      orgBad: 'Wrong code.', orgCheckPh: 'Ticket number WD-…', orgCheck: 'Check in a ticket', orgChecked: (x) => `Checked in: ${x}`, orgNotFound: 'Ticket not found.',
+      orgBad: 'Wrong code.', orgCheckPh: 'Ticket number WD-…', orgCheck: 'Check in a ticket', orgCheckBtn: 'Check in', orgChecked: (x) => `Checked in: ${x}`, orgNotFound: 'Ticket not found.',
       orgAlready: 'This ticket is already checked in.', orgCol: ['Session', 'Time', 'Confirmed', 'Reserve', 'Checked in'], orgList: 'All bookings', orgSearch: 'Search by name or ticket',
       orgLink: 'For organisers: bookings view', orgRefresh: 'Refresh', orgLogout: 'Log out',
       ticketTitle: 'Ticket', ticketCheckIn: 'Check in', ticketUnknown: 'Ticket not found.',
@@ -626,8 +626,8 @@
     return `${pageBand(t.orgTitle, t.orgLead)}<div class="wrap page org">
       <form class="org-check crystal" data-orgcheck><label for="org-code">${t.orgCheck}</label>
         <div class="book-row"><input id="org-code" dir="ltr" autocomplete="off" placeholder="${t.orgCheckPh}" required>
-        <button type="submit" class="btn btn-primary">${icon('i-check')}${t.orgCheck}</button></div>
-        ${state.orgMsg ? `<p class="book-msg" role="status">${esc(state.orgMsg)}</p>` : ''}</form>
+        <button type="submit" class="btn btn-primary">${icon('i-check')}${t.orgCheckBtn}</button></div>
+        ${state.orgMsg ? `<p class="book-msg${state.orgOk ? ' ok' : ''}" role="status">${esc(state.orgMsg)}</p>` : ''}</form>
       <div class="org-tools"><button type="button" class="btn btn-outline" data-org-refresh>${t.orgRefresh}</button>
         <button type="button" class="btn btn-outline" data-org-logout>${t.orgLogout}</button></div>
       <div id="org-body"><p class="muted">${t.bookLoading}</p></div>
@@ -655,7 +655,7 @@
       const mine = live.filter((r) => r.slot === s.id);
       const b = mine.filter((r) => r.status === 'booked').length, rs = mine.filter((r) => r.status === 'reserve').length;
       const inn = mine.filter((r) => r.checkedIn).length;
-      return `<tr><td>${esc(L(s.title))}</td><td>${fmt(s.start)}</td><td><b>${b}</b>/${s.capacity}</td><td>${s.reserve ? `${rs}/${s.reserve}` : '–'}</td><td>${inn}</td></tr>`;
+      return `<tr><td>${esc(L(s.title))}</td><td class="nowrap">${fmt(s.start)}</td><td><b>${b}</b>/${s.capacity}</td><td>${s.reserve ? `${rs}/${s.reserve}` : '–'}</td><td>${inn}</td></tr>`;
     }).join('');
     const q = norm(orgQ.trim());
     const list = live.filter((r) => !q || norm(`${r.name} ${r.code}`).includes(q))
@@ -671,18 +671,18 @@
     const m = code.match(/WD-[A-Z0-9]{6}/);
     if (m) code = m[0];
     const t = T(), key = rawGet(ORG_KEY);
-    const finish = (msg) => { state.orgMsg = msg; if (state.route.name === 'organiser') renderView(); else { toast(msg); loadTicket(code); } };
+    const finish = (msg, ok = false) => { state.orgMsg = msg; state.orgOk = ok; if (state.route.name === 'organiser') renderView(); else { toast(msg); loadTicket(code); } };
     if (!EVENT.bookingUrl || isLocal()) {
       const all = localBookings(), b = all.find((x) => x.code === code && x.status !== 'cancelled');
       if (!b) { finish(t.orgNotFound); return; }
       if (b.checkedIn) { finish(t.orgAlready); return; }
       b.checkedIn = new Date().toISOString();
       store(LOCAL_KEY, all);
-      finish(t.orgChecked(`${code} · ${b.name}`));
+      finish(t.orgChecked(`${code} · ${b.name}`), true);
       return;
     }
     post({ action: 'checkin', key, code })
-      .then((d) => finish(d && d.ok ? t.orgChecked(`${code} · ${d.name || ''}`) : (d && d.error === 'already' ? t.orgAlready : d && d.error === 'key' ? t.orgBad : t.orgNotFound)))
+      .then((d) => finish(d && d.ok ? t.orgChecked(`${code} · ${d.name || ''}`) : (d && d.error === 'already' ? t.orgAlready : d && d.error === 'key' ? t.orgBad : t.orgNotFound), !!(d && d.ok)))
       .catch(() => finish(t.bookErrNet));
   }
   function bookBox(s) {

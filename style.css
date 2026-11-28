@@ -1128,3 +1128,6 @@ details p { margin: 0 0 15px; color: var(--muted); }
   .tk-actions { justify-content: center; }
 }
 .mz.k-service text { font-size: 19px; }
+.book-msg.ok { color: #7EE7D6; }
+.nowrap { white-space: nowrap; }
+.org-table { font-size: 13.5px; }
