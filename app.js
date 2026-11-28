@@ -1010,7 +1010,7 @@
           ${secHead('05', t.secYouK, t.secYouT)}
           <div class="exp-grid">
             <article class="exp-card reveal">
-              <div class="exp-art exp-quiz">${QUIZ.questions[0].options.map((o) => `<span class="exp-q">${artHTML(o.art, '')}</span>`).join('')}
+              <div class="exp-art exp-quiz">${QUIZ.questions[0].options.map((o) => `<span class="exp-q">${artHTML(o.art, '', o.photo)}</span>`).join('')}
                 <span class="exp-badge">${icon('i-spark')}</span></div>
               <div class="exp-body"><h3>${t.tileQuizT}</h3><p>${t.tileQuizD}</p>
                 <button type="button" class="btn btn-dark" data-quiz>${icon('i-spark')}${t.ctaQuiz}</button></div>

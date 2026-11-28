@@ -1,6 +1,6 @@
 // Offline support. App files (HTML, CSS, JS) are taken from the network first, so guests always get the newest
 // version when they are online; the saved copy is only used offline. Pictures and the QR library are cache-first.
-const CACHE = 'winterday-app-v5';
+const CACHE = 'winterday-app-v6';
 const SHELL = [
   './', 'index.html', 'style.css', 'app.js', 'data.js', 'art.js', 'manifest.webmanifest',
   'media/hero-poster.jpg', 'media/logo.jpg', 'media/icons/icon-192.png',

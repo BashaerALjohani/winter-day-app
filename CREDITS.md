@@ -5,3 +5,37 @@
 - `media/menus/*`: menus and product photos sent by the vendors through the client folder.
 - `media/hero-loop.mp4`, `media/hero-poster.jpg` and the illustrations in `art.js` were made for this project (Unit 22).
 - QR codes are made in the browser with [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT licence), loaded from cdnjs.
+
+## Photos (illustrative)
+
+Workshop, activity and booth photos in `media/photos/` are from [Unsplash](https://unsplash.com) and are used under the
+[Unsplash License](https://unsplash.com/license) (free to use). They show the kind of activity or product; they are not photos of the real vendors.
+
+| File | Photographer |
+|---|---|
+| `media/photos/ghaim.jpg` | [@anniespratt](https://unsplash.com/@anniespratt) |
+| `media/photos/hsart.jpg` | [@jadestephens](https://unsplash.com/@jadestephens) |
+| `media/photos/pottery.jpg` | [@taylorheeryphoto](https://unsplash.com/@taylorheeryphoto) |
+| `media/photos/vinyl.jpg` | [@tinkerman](https://unsplash.com/@tinkerman) |
+| `media/photos/lego.jpg` | [@xavi_cabrera](https://unsplash.com/@xavi_cabrera) |
+| `media/photos/mirror-art.jpg` | [@davidclode](https://unsplash.com/@davidclode) |
+| `media/photos/asar-charm.jpg` | [@cesaroneill](https://unsplash.com/@cesaroneill) |
+| `media/photos/shams-journal.jpg` | [@esteejanssens](https://unsplash.com/@esteejanssens) |
+| `media/photos/shams-cups.jpg` | [@raymondpetrik](https://unsplash.com/@raymondpetrik) |
+| `media/photos/makeup.jpg` | [@shamblenstudios](https://unsplash.com/@shamblenstudios) |
+| `media/photos/marathon.jpg` | [@fitmasu](https://unsplash.com/@fitmasu) |
+| `media/photos/movie.jpg` | [@felixmooneeram](https://unsplash.com/@felixmooneeram) |
+| `media/photos/photobooth.jpg` | [@ninjason](https://unsplash.com/@ninjason) |
+| `media/photos/bike.jpg` | [@cbarbalis](https://unsplash.com/@cbarbalis) |
+| `media/photos/noa-matcha.jpg` | [@gaiacoffee](https://unsplash.com/@gaiacoffee) |
+| `media/photos/effective.jpg` | [@tanyabarrow](https://unsplash.com/@tanyabarrow) |
+| `media/photos/kitty-matcha.jpg` | [@ninjason](https://unsplash.com/@ninjason) |
+| `media/photos/janken.jpg` | [@nate_dumlao](https://unsplash.com/@nate_dumlao) |
+| `media/photos/nakhla.jpg` | [@kellysikkema](https://unsplash.com/@kellysikkema) |
+| `media/photos/popcorn.jpg` | [@personal_graphic](https://unsplash.com/@personal_graphic) |
+| `media/photos/yusa.jpg` | [@foodess](https://unsplash.com/@foodess) |
+| `media/photos/home.jpg` | [@derekduran](https://unsplash.com/@derekduran) |
+| `media/photos/shamsara.jpg` | [@martindearriba](https://unsplash.com/@martindearriba) |
+| `media/photos/flowrvel.jpg` | [@insungpandora](https://unsplash.com/@insungpandora) |
+| `media/photos/rozenda.jpg` | [@ceydaciftci](https://unsplash.com/@ceydaciftci) |
+| `media/photos/blankets.jpg` | [@jordanbigs](https://unsplash.com/@jordanbigs) |
