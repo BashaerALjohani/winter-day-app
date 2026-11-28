@@ -1,4 +1,6 @@
-const CACHE = 'winterday-app-v2';
+// Offline support. App files (HTML, CSS, JS) are taken from the network first, so guests always get the newest
+// version when they are online; the saved copy is only used offline. Pictures and the QR library are cache-first.
+const CACHE = 'winterday-app-v3';
 const SHELL = [
   './', 'index.html', 'style.css', 'app.js', 'data.js', 'art.js', 'manifest.webmanifest',
   'media/hero-poster.jpg', 'media/logo.jpg', 'media/icons/icon-192.png',
@@ -18,13 +20,23 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   const url = new URL(req.url);
-  if (req.method !== 'GET' || (url.origin !== location.origin && url.hostname !== 'cdnjs.cloudflare.com') || url.pathname.endsWith('.mp4')) return;
+  const cdn = url.hostname === 'cdnjs.cloudflare.com';
+  if (req.method !== 'GET' || (url.origin !== location.origin && !cdn) || url.pathname.endsWith('.mp4')) return;
+  const asset = cdn || url.pathname.includes('/media/');
   e.respondWith(caches.open(CACHE).then(async (cache) => {
-    const cached = await cache.match(req, { ignoreSearch: true });
-    const fresh = fetch(req).then((res) => {
+    if (asset) {
+      const hit = await cache.match(req, { ignoreSearch: true });
+      if (hit) return hit;
+      const res = await fetch(req);
       if (res.ok) cache.put(req, res.clone());
       return res;
-    }).catch(() => cached);
-    return cached || fresh;
+    }
+    try {
+      const res = await fetch(new Request(req.url, { cache: 'no-cache' }));
+      if (res.ok) cache.put(req, res.clone());
+      return res;
+    } catch (err) {
+      return (await cache.match(req, { ignoreSearch: true })) || (await cache.match('index.html')) || Response.error();
+    }
   }));
 });
