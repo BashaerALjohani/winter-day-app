@@ -1,4 +1,4 @@
-const CACHE = 'winterday-app-v1';
+const CACHE = 'winterday-app-v2';
 const SHELL = [
   './', 'index.html', 'style.css', 'app.js', 'data.js', 'art.js', 'manifest.webmanifest',
   'media/hero-poster.jpg', 'media/logo.jpg', 'media/icons/icon-192.png',
