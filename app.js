@@ -371,7 +371,7 @@
     return seatsReq;
   }
   function seatInfo(s) {
-    const d = state.seats || localState();
+    const d = !state.seats || state.seats.local ? localState() : state.seats;
     const n = (d.booked || {})[s.id] || 0, r = (d.reserve || {})[s.id] || 0;
     return { cap: s.capacity, n, left: Math.max(0, s.capacity - n), rleft: Math.max(0, (s.reserve || 0) - r) };
   }
